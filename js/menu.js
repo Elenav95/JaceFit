@@ -73,13 +73,13 @@ function initMenuEvents() {
 function highlightCurrentPage() {
   // Obtener la ruta actual
   const ruta = window.location.pathname;
-  const pagina = ruta.split('/').pop() || 'index.html';
+  const pagina = ruta.split('/').pop() || 'inicio.html';
 
   console.log('Página actual:', pagina);
 
   // Objeto de mapeo de páginas a IDs de menú
   const pageMap = {
-    'index.html': ['inicio', 'inicio-mobile'],
+    'inicio.html': ['inicio', 'inicio-mobile'],
     'blog.html': ['blog', 'blog-mobile'],
   };
 
