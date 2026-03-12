@@ -6,7 +6,7 @@
     background-image: url('../imagenes/PortadaBlog.jpg'); 
     background-size: cover;
     background-position: center;
-    margin-top: 0; /* Asegúrate de que no haya espacio con el menú */
+    margin-top: 0; 
 }
 
 /* El filtro azul/oscuro */
@@ -40,3 +40,32 @@
     max-width: 600px;
     margin: 0 auto;
 }
+
+
+/*Blog Contenido */
+
+img{
+    height: 350px;
+     object-fit: cover;
+      opacity: 0.6;
+} 
+
+
+
+
+/* Estilo de los botones categorias*/
+.btn-categoria {
+    background-color: #1a365d; 
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 50px;
+    font-weight: 600;
+    
+}
+
+/* Efecto hover */
+.btn-categoria:hover {
+    background-color: #B07D2B;
+}
+
