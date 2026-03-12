@@ -1,71 +1,65 @@
 /* Contenedor del Hero */
 .blog-hero {
-    position: relative;
-    width: 100%;
-    height: 450px; 
-    background-image: url('../imagenes/PortadaBlog.jpg'); 
-    background-size: cover;
-    background-position: center;
-    margin-top: 0; 
+  position: relative;
+  width: 100%;
+  height: 450px;
+  background-image: url('../imagenes/PortadaBlog.webp');
+  background-size: cover;
+  background-position: center;
+  margin-top: 0;
 }
 
 /* El filtro azul/oscuro */
 .blog-hero-fondo {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(10, 30, 60, 0.6); /* Color azul oscuro transparente */
-    z-index: 1;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(10, 30, 60, 0.6); /* Color azul oscuro transparente */
+  z-index: 1;
 }
 
 /* El texto centrado */
 .blog-hero-contenido {
-    position: relative;
-    z-index: 2;
-    color: white;
-    padding: 0 15px;
+  position: relative;
+  z-index: 2;
+  color: white;
+  padding: 0 15px;
 }
 
 .blog-hero-titulo {
-    font-size: 4rem;
-    font-weight: 800;
-    margin-bottom: 0.5rem;
-    text-transform: none;
+  font-size: 4rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+  text-transform: none;
 }
 
 .blog-hero-subtitulo {
-    font-size: 1.2rem;
-    max-width: 600px;
-    margin: 0 auto;
+  font-size: 1.2rem;
+  max-width: 600px;
+  margin: 0 auto;
 }
-
 
 /*Blog Contenido */
 
-img{
-    height: 350px;
-     object-fit: cover;
-      opacity: 0.6;
-} 
-
-
-
+img {
+  height: 350px;
+  object-fit: cover;
+  opacity: 0.6;
+}
 
 /* Estilo de los botones categorias*/
 .btn-categoria {
-    background-color: #1a365d; 
-    color: white;
-    border: none;
-    padding: 10px 25px;
-    border-radius: 50px;
-    font-weight: 600;
-    
+  background-color: #1a365d;
+  color: white;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 50px;
+  font-weight: 600;
 }
 
 /* Efecto hover */
 .btn-categoria:hover {
-    background-color: #B07D2B;
+  background-color: #b07d2b;
 }
-
