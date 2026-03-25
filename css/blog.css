@@ -33,12 +33,14 @@
   font-weight: 800;
   margin-bottom: 0.5rem;
   text-transform: none;
+  text-shadow: 3px 3px 4px #9b5e02;
 }
 
 .blog-hero-subtitulo {
   font-size: 1.2rem;
   max-width: 600px;
   margin: 0 auto;
+  text-shadow: 3px 3px 4px #9b5e02;
 }
 
 /*Blog Contenido */
