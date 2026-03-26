@@ -1,0 +1,90 @@
+// SELECTORES
+// selecciona los elementos del selector de cantidad
+const decreaseBtn = document.getElementById('decrease');
+const increaseBtn = document.getElementById('increase');
+const quantityInput = document.getElementById('cantidad');
+
+// verifica que los elementos existan antes de agregar eventos
+if (decreaseBtn && increaseBtn && quantityInput) {
+  // Evento:  decrementar cantidad
+  decreaseBtn.addEventListener('click', function () {
+    let currentValue = parseInt(quantityInput.value);
+    // Solo decrementa si el valor es mayor a 1
+    if (currentValue > 1) {
+      quantityInput.value = currentValue - 1;
+    }
+  });
+
+  // Evento:incrementar cantidad
+  increaseBtn.addEventListener('click', function () {
+    let currentValue = parseInt(quantityInput.value);
+    // Solo incrementa si el valor es menor a 99
+    if (currentValue < 99) {
+      quantityInput.value = currentValue + 1;
+    }
+  });
+
+  // Evento: Validar cantidad al cambiar
+  quantityInput.addEventListener('change', function () {
+    let value = parseInt(quantityInput.value);
+    // Validar que sea número válido y esté en rango 1-99
+    if (isNaN(value) || value < 1) {
+      quantityInput.value = 1;
+    } else if (value > 99) {
+      quantityInput.value = 99;
+    }
+  });
+}
+
+// ACORDEONES DESPLEGABLES
+
+// Selecciona todos los headers de acordeones
+const accordionHeaders = document.querySelectorAll('.accordion-header');
+
+// Recorre cada header para agregar la funcionalidad de expandir/contraer
+accordionHeaders.forEach((header) => {
+  header.addEventListener('click', function () {
+    // Obtiene el elemento padre
+    const accordionItem = this.closest('.accordion-item');
+    // Verifica si ya está activo/desplegado
+    const isActive = accordionItem.classList.contains('active');
+
+    // Obtiene el contenido del acordeón
+    const content = accordionItem.querySelector('.accordion-content');
+
+    // Alterna la clase 'active' para expandir o cerrar
+    accordionItem.classList.toggle('active');
+
+    // Si no estaba activo: expandir
+    if (!isActive) {
+      content.style.maxHeight = content.scrollHeight + 'px';
+    } else {
+      // Si estaba activo:cerrar (altura 0)
+      content.style.maxHeight = null;
+    }
+
+    // Actualiza el atributo aria-expanded para accesibilidad
+    this.setAttribute('aria-expanded', !isActive);
+  });
+});
+
+// BOTÓN AÑADIR AL CARRITO
+
+// Selecciona el botón de añadir al carrito
+const addBtn = document.querySelector('.btn-anadir');
+
+if (addBtn) {
+  addBtn.addEventListener('click', function () {
+    // Obtiene la cantidad seleccionada y el nombre del producto
+    const cantidad = document.getElementById('cantidad').value;
+    const productoNombre = document.querySelector('.producto-titulo').textContent;
+
+    // Cambia el texto del botón para mostrar feedback
+    this.innerHTML = '<i class="fas fa-check me-2"></i>¡Añadido!';
+
+    // Restaura el texto original después de 2 segundos
+    setTimeout(() => {
+      this.innerHTML = '<i class="fas fa-shopping-cart me-2"></i>Añadir al carrito';
+    }, 2000);
+  });
+}

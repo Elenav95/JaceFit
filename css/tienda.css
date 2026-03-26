@@ -173,6 +173,7 @@
   text-decoration: none;
   display: inline-flex;
   align-items: center;
+  cursor: pointer;
 }
 
 .btn-add-cart:hover {
@@ -228,4 +229,23 @@
     width: 100%;
     justify-content: center;
   }
+}
+
+.product-card-link {
+  text-decoration: none;
+  display: block;
+  height: 100%;
+}
+
+.product-card-link .product-card {
+  height: 100%;
+}
+
+.product-card-link:hover .product-card {
+  transform: translateY(-5px);
+  text-decoration: none;
+}
+
+.product-card-link:hover {
+  text-decoration: none;
 }

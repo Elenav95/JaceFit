@@ -43,9 +43,9 @@
   text-shadow: 3px 3px 4px #9b5e02;
 }
 
-/*Blog Contenido */
+/*Blog Contenido - Tarjetas de blog */
 
-img {
+.card-img {
   height: 350px;
   object-fit: cover;
   opacity: 0.6;
