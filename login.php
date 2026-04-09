@@ -6,9 +6,9 @@ if (!empty($_POST["btningresar"])) {
     if (!empty($_POST["correo"]) && !empty($_POST["password"])) {
         $correo = $_POST["correo"];
         $password = $_POST["password"];
-        
+
         $sql = $conexion->query("SELECT * FROM usuarios WHERE correo='$correo' AND contraseña='$password'");
-        
+
         if ($datos = $sql->fetch_object()) {
             $_SESSION["id"] = $datos->ID;
             $_SESSION["nombre"] = $datos->nombre;
@@ -22,10 +22,12 @@ if (!empty($_POST["btningresar"])) {
 
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <title>Login Jacefit</title>
 </head>
+
 <body>
     <h2>Iniciar Sesión</h2>
     <form method="POST" action="">
@@ -34,4 +36,5 @@ if (!empty($_POST["btningresar"])) {
         <input type="submit" value="Entrar" name="btningresar">
     </form>
 </body>
+
 </html>
