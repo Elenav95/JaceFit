@@ -17,6 +17,7 @@
     <script defer src="index.js"></script>
     <script defer src="js/menu.js"></script>
     <script defer src="js/footer.js"></script>
+    
   </head>
 
   <body>
@@ -44,17 +45,17 @@
       <div class="container my-5">
         <div class="row">
           <div class="d-flex gap-md-3">
-            <button type="button" class="btn-categoria">Todos</button>
-            <button type="button" class="btn-categoria">Entrenamiento</button>
-            <button type="button" class="btn-categoria">Nutrición</button>
-            <button type="button" class="btn-categoria">Salud</button>
+            <button type="button" class="btn-categoria" onclick="filtrar('all')">Todos</button>
+            <button type="button" class="btn-categoria" onclick="filtrar('entrenamiento')">Entrenamiento</button>
+            <button type="button" class="btn-categoria" onclick="filtrar('nutricion')">Nutrición</button>
+            <button type="button" class="btn-categoria" onclick="filtrar('salud')">Salud</button>
           </div>
         </div>
       </div>
 
       <!--Tarjetas-->
       <div class="row">
-        <div class="col-md-4 mb-4">
+        <div class="col-md-4 mb-4 filtro-item entrenamiento">
           <div class="card bg-dark text-white border-0">
             <img src="imagenes/entrada1.webp" class="card-img" alt="Rutina" />
             <div class="card-img-overlay d-flex flex-column justify-content-end p-4">
@@ -66,7 +67,7 @@
           </div>
         </div>
 
-        <div class="col-md-4 mb-4">
+        <div class="col-md-4 mb-4 filtro-item nutricion">
           <div class="card bg-dark text-white border-0">
             <img src="imagenes/entrada2.webp" class="card-img" alt="Nutrición" />
             <div class="card-img-overlay d-flex flex-column justify-content-end p-4">
@@ -78,7 +79,7 @@
           </div>
         </div>
 
-        <div class="col-md-4 mb-4">
+        <div class="col-md-4 mb-4 filtro-item salud">
           <div class="card bg-dark text-white border-0">
             <img src="imagenes/entrada3.webp" class="card-img" alt="Bienestar" />
             <div class="card-img-overlay d-flex flex-column justify-content-end p-4">
@@ -89,10 +90,10 @@
             </div>
           </div>
         </div>
-      </div>
+      
 
-      <div class="row">
-        <div class="col-md-4 mb-4">
+      
+        <div class="col-md-4 mb-4 filtro-item entrenamiento">
           <div class="card bg-dark text-white border-0">
             <img src="imagenes/entrada4.webp" class="card-img" alt="Rutina" />
             <div class="card-img-overlay d-flex flex-column justify-content-end p-4">
@@ -104,7 +105,7 @@
           </div>
         </div>
 
-        <div class="col-md-4 mb-4">
+        <div class="col-md-4 mb-4 filtro-item nutricion">
           <div class="card bg-dark text-white border-0">
             <img src="imagenes/entrada5.webp" class="card-img" alt="Nutrición" />
             <div class="card-img-overlay d-flex flex-column justify-content-end p-4">
@@ -116,7 +117,7 @@
           </div>
         </div>
 
-        <div class="col-md-4 mb-4">
+        <div class="col-md-4 mb-4 filtro-item salud">
           <div class="card bg-dark text-white border-0">
             <img src="imagenes/entrada6.webp" class="card-img" alt="Bienestar" />
             <div class="card-img-overlay d-flex flex-column justify-content-end p-4">
