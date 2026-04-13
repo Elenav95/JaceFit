@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JACEFIT - Mi Carrito</title>
+    <link rel="icon" type="image/x-icon" href="imagenes/favicon.png" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link href="css-boost/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="css/menu.css" />
+    <link rel="stylesheet" href="css/footer.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <script defer src="js-boost/bootstrap.bundle.min.js"></script>
+    <script defer src="js/menu.js"></script>
+    <script defer src="js/footer.js"></script>
+
+    <style>
+      :root { --azul-jacefit: #007bff; }
+      body { background-color: #f8f9fa; font-family: 'Segoe UI', sans-serif; }
+      .carrito-container { padding: 50px 0; min-height: 70vh; }
+      .card-carrito { background: white; border-radius: 15px; border: none; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+      .producto-img { width: 70px; height: 70px; object-fit: cover; border-radius: 8px; }
+      .btn-azul { background-color: var(--azul-jacefit); color: white; font-weight: bold; border: none; }
+      .btn-azul:hover { background-color: #0056b3; color: white; }
+      .resumen-pedido { background: white; padding: 25px; border-radius: 15px; position: sticky; top: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+      .cantidad-control { display: flex; align-items: center; gap: 10px; border: 1px solid #ddd; border-radius: 20px; padding: 2px 10px; width: fit-content; }
+      .btn-qty { background: none; border: none; cursor: pointer; font-weight: bold; padding: 0 5px; color: var(--azul-jacefit); }
+      .remove-item { color: #dc3545; cursor: pointer; transition: 0.2s; }
+      .remove-item:hover { transform: scale(1.2); }
+      .empty-cart-msg { display: none; text-align: center; padding: 60px; }
+    </style>
+  </head>
+
+  <body>
+    <nav id="menu"></nav>
+
+    <div class="container carrito-container">
+      <h2 class="mb-4 fw-bold"><i class="fas fa-shopping-cart me-2"></i>Tu Carrito</h2>
+      
+      <div id="cart-content" class="row g-4">
+        <div class="col-lg-8">
+          <div class="card card-carrito p-4">
+            <div class="table-responsive">
+              <table class="table align-middle">
+                <thead>
+                  <tr>
+                    <th>Producto</th>
+                    <th>Cantidad</th>
+                    <th>Subtotal</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="cart-items-body">
+                  <tr class="cart-item" data-price="49.99">
+                    <td>
+                      <div class="d-flex align-items-center gap-3">
+                        <img src="imagenes/entrada1.webp" class="producto-img">
+                        <div>
+                          <p class="mb-0 fw-bold">Proteína Whey Isolate</p>
+                          <small class="text-muted">49,99€ / unidad</small>
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="cantidad-control">
+                        <button class="btn-qty minus">-</button>
+                        <span class="qty-value">1</span>
+                        <button class="btn-qty plus">+</button>
+                      </div>
+                    </td>
+                    <td><span class="item-total">49.99</span>€</td>
+                    <td><i class="fas fa-trash-alt remove-item"></i></td>
+                  </tr>
+
+                  <tr class="cart-item" data-price="29.99">
+                    <td>
+                      <div class="d-flex align-items-center gap-3">
+                        <img src="imagenes/entrada2.webp" class="producto-img">
+                        <div>
+                          <p class="mb-0 fw-bold">Creatina Monohidrato</p>
+                          <small class="text-muted">29,99€ / unidad</small>
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="cantidad-control">
+                        <button class="btn-qty minus">-</button>
+                        <span class="qty-value">1</span>
+                        <button class="btn-qty plus">+</button>
+                      </div>
+                    </td>
+                    <td><span class="item-total">29.99</span>€</td>
+                    <td><i class="fas fa-trash-alt remove-item"></i></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="resumen-pedido">
+            <h4 class="mb-4">Resumen de compra</h4>
+            <div class="d-flex justify-content-between mb-2">
+              <span>Subtotal</span>
+              <span><span id="subtotal">0.00</span>€</span>
+            </div>
+            <div class="d-flex justify-content-between mb-2">
+              <span>Envío</span>
+              <span class="text-success fw-bold">GRATIS</span>
+            </div>
+            <hr>
+            <div class="d-flex justify-content-between mb-4">
+              <span class="fw-bold fs-5">Total</span>
+              <span class="fw-bold fs-5 text-primary"><span id="total-final">0.00</span>€</span>
+            </div>
+
+            <button id="btn-finalizar" class="btn btn-azul w-100 py-3 mb-2">
+              <span id="btn-text">FINALIZAR COMPRA</span>
+              <span id="btn-loader" class="spinner-border spinner-border-sm d-none"></span>
+            </button>
+            
+            <div id="checkout-msg" class="alert alert-success d-none mt-3 text-center">
+              ¡Compra realizada con éxito!
+            </div>
+            
+            <p class="text-center text-muted small mt-3">
+              Pago seguro garantizado <i class="fas fa-lock ms-1"></i>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div id="empty-cart" class="empty-cart-msg">
+        <i class="fas fa-shopping-basket fa-4x mb-3 text-muted"></i>
+        <h3>Tu carrito está vacío</h3>
+        <p>Parece que aún no has añadido suplementos a tu plan.</p>
+        <a href="tienda.html" class="btn btn-azul mt-3">VOLVER A LA TIENDA</a>
+      </div>
+    </div>
+
+    <footer id="footer"></footer>
+
+    <script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const cartBody = document.getElementById('cart-items-body');
+    const subtotalElement = document.getElementById('subtotal');
+    const totalElement = document.getElementById('total-final');
+    const cartContent = document.getElementById('cart-content');
+    const emptyMsg = document.getElementById('empty-cart');
+    
+    const btnFinalizar = document.getElementById('btn-finalizar');
+    const btnText = document.getElementById('btn-text');
+    const btnLoader = document.getElementById('btn-loader');
+    const checkoutMsg = document.getElementById('checkout-msg');
+
+    // 1. FUNCIÓN PARA ACTUALIZAR PRECIOS
+    function updateTotals() {
+      let total = 0;
+      const items = document.querySelectorAll('.cart-item');
+      
+      if (items.length === 0) {
+        cartContent.style.display = 'none';
+        emptyMsg.style.display = 'block';
+        return;
+      }
+
+      items.forEach(item => {
+        const price = parseFloat(item.getAttribute('data-price'));
+        const qty = parseInt(item.querySelector('.qty-value').textContent);
+        const itemTotal = price * qty;
+        item.querySelector('.item-total').textContent = itemTotal.toFixed(2);
+        total += itemTotal;
+      });
+
+      subtotalElement.textContent = total.toFixed(2);
+      totalElement.textContent = total.toFixed(2);
+    }
+
+    // 2. EVENTOS (SUMAR, RESTAR, BORRAR)
+    cartBody.addEventListener('click', (e) => {
+      const row = e.target.closest('.cart-item');
+      if (!row) return;
+
+      const qtySpan = row.querySelector('.qty-value');
+      let currentQty = parseInt(qtySpan.textContent);
+
+      if (e.target.classList.contains('plus')) {
+        currentQty++;
+        qtySpan.textContent = currentQty;
+      } else if (e.target.classList.contains('minus')) {
+        if (currentQty > 1) {
+          currentQty--;
+          qtySpan.textContent = currentQty;
+        }
+      } else if (e.target.classList.contains('remove-item')) {
+        row.remove();
+      }
+
+      updateTotals();
+    });
+
+    // 3. LÓGICA DE FINALIZAR COMPRA (CORREGIDA PARA VACIAR)
+    btnFinalizar.addEventListener('click', () => {
+      btnFinalizar.disabled = true;
+      btnText.textContent = "PROCESANDO... ";
+      btnLoader.classList.remove('d-none');
+
+      setTimeout(() => {
+        btnLoader.classList.add('d-none');
+        btnText.textContent = "¡PEDIDO COMPLETADO!";
+        btnFinalizar.classList.replace('btn-azul', 'btn-success');
+        checkoutMsg.classList.remove('d-none');
+        
+        // --- AQUÍ ESTÁ EL CAMBIO ---
+        // Esperamos un momento para que el usuario vea el éxito y luego vaciamos
+        setTimeout(() => {
+            // Borramos todos los productos del HTML
+            cartBody.innerHTML = ""; 
+            // Llamamos a la función de actualizar para que detecte que está vacío y muestre el mensaje
+            updateTotals(); 
+            
+            alert("¡Gracias por confiar en JACEFIT! Tu pedido está en camino.");
+        }, 2000);
+        
+      }, 2000);
+    });
+
+    updateTotals();
+  });
+</script>
+  </body>
+</html>
