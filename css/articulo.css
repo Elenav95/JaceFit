@@ -1,0 +1,105 @@
+/* --- Configuración General --- */
+body {
+  background-color: #ffffff;
+  color: #333333;
+  overflow-x: hidden;
+ 
+}
+
+/* --- Ruta de Navegacion --- */
+.ruta-navegacion {
+  padding: 15px 0;
+  font-size: 14px;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.ruta-navegacion a {
+  color: #1d3557; 
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.ruta-navegacion .separador {
+  margin: 0 10px;
+  color: #cccccc;
+  font-weight: bold;
+}
+
+/* --- Banner de Imagen --- */
+.contenedor-banner {
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  height: 250px;
+  margin-bottom: 40px;
+  overflow: hidden;
+}
+
+.foto-banner {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* --- Títulos y Texto --- */
+.titulo-articulo {
+  font-weight: 800;
+  color: #1d3557; 
+  text-transform: uppercase;
+  font-size: 2.5rem;
+}
+
+.contenido-texto {
+  line-height: 1.8;
+  font-size: 1.1rem;
+}
+
+.contenido-texto h2 {
+  color: #1d3557; 
+  font-weight: 700;
+  margin-top: 35px;
+  margin-bottom: 15px;
+  font-size: 1.6rem;
+}
+
+/* --- Intro --- */
+
+.intro {
+    font-size: 1.25rem;       
+    font-weight: 700;         
+    margin-bottom: 1.5rem;   
+    line-height: 1.6;         
+    color: #333;              
+}
+
+
+
+/* --- Caja de Consejo --- */
+.consejo {
+  background-color: #f8f9fa; 
+  border-left: 5px solid #b48a3a; 
+  padding: 20px;
+  margin: 30px 0;
+  border-radius: 0 8px 8px 0;
+  font-style: italic;
+}
+
+
+/* --- Perfil --- */
+.perfil{
+    width: 50px; 
+    height: 50px;
+    background: #1d3557;
+    border-radius: 50%;
+    color: white; 
+    display: grid;
+    place-items: center;
+    font-weight: bold; 
+    margin-right: 15px;
+}
+
