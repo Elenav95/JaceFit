@@ -22,7 +22,7 @@ if (!empty($_POST["btnregistrar"])) {
 }
 ?>
 
-<!DOCTYPE html>
+<!-- <!DOCTYPE html>
 <html lang="es">
 
 <head>
@@ -43,4 +43,4 @@ if (!empty($_POST["btnregistrar"])) {
     <a href="php/login.php">¿Ya tienes cuenta? Logueate aquí</a>
 </body>
 
-</html>
+</html> -->

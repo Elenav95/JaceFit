@@ -49,47 +49,53 @@
               <p class="text-muted">Crea tu cuenta y empieza a entrenar</p>
             </div>
 
-            <form>
+            <form method="POST" action="php/registro.php">
               <div class="row">
                 <div class="col-md-6 mb-3">
                   <label for="nombre" class="form-label">Nombre</label>
-                  <input type="text" class="form-control" id="nombre" placeholder="Tu nombre" />
+                  <input type="text" class="form-control" id="nombre" name="nombre" placeholder="Tu nombre" />
                 </div>
                 <div class="col-md-6 mb-3">
                   <label for="apellido" class="form-label">Apellido</label>
-                  <input type="text" class="form-control" id="apellido" placeholder="Tu apellido" />
+                  <input type="text" class="form-control" id="apellido" name="apellidos" placeholder="Tu apellido" />
                 </div>
               </div>
 
               <div class="mb-3">
                 <label for="email" class="form-label">Email</label>
-                <input type="email" class="form-control" id="email" placeholder="tu@email.com" />
+                <input type="email" class="form-control" id="email" name="correo" placeholder="tu@email.com" />
               </div>
 
               <div class="mb-3">
                 <label for="telefono" class="form-label">Teléfono</label>
-                <input type="tel" class="form-control" id="telefono" placeholder="123 456 789" />
+                <input type="tel" class="form-control" id="telefono" name="telefono" placeholder="123 456 789" />
               </div>
 
               <div class="mb-3">
                 <label for="password" class="form-label">Contraseña</label>
-                <input type="password" class="form-control" id="password" placeholder="••••••••" />
+                <input type="password" class="form-control" id="password" name="password" placeholder="••••••••" />
               </div>
 
               <div class="mb-3">
                 <label for="confirmPassword" class="form-label">Confirmar Contraseña</label>
-                <input type="password" class="form-control" id="confirmPassword" placeholder="••••••••" />
+                <input
+                  type="password"
+                  class="form-control"
+                  id="confirmPassword"
+                  name="confirmPassword"
+                  placeholder="••••••••"
+                />
               </div>
 
               <div class="mb-4">
                 <div class="form-check">
-                  <input class="form-check-input" type="checkbox" id="terminos" />
-                  <label class="form-check-label" for="terminos"> Acepto los términos y condiciones </label>
+                  <input class="form-check-input" type="checkbox" id="terminos" name="terminos" />
+                  <label class="form-check-label" for="terminos">Acepto los términos y condiciones</label>
                 </div>
               </div>
 
               <div class="d-grid gap-3">
-                <a href="inicio.html" class="btn btn-login btn-morado">Registrarse</a>
+                <button type="submit" name="btnregistrar" class="btn btn-login btn-morado">Registrarse</button>
               </div>
 
               <div class="text-center mt-4">

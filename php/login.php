@@ -12,7 +12,7 @@ if (!empty($_POST["btningresar"])) {
         if ($datos = $sql->fetch_object()) {
             $_SESSION["id"] = $datos->ID;
             $_SESSION["nombre"] = $datos->nombre;
-            header("location: index.php");
+            header("location: ../index.html");
         } else {
             echo '<div style="color:red;">Acceso denegado. Datos incorrectos.</div>';
         }

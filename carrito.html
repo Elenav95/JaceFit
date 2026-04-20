@@ -155,6 +155,44 @@
     const btnLoader = document.getElementById('btn-loader');
     const checkoutMsg = document.getElementById('checkout-msg');
 
+    function loadCartFromStorage() {
+      const storedCart = localStorage.getItem('carrito');
+      if (!storedCart) return;
+      
+      const items = JSON.parse(storedCart);
+      cartBody.innerHTML = '';
+      
+      items.forEach(item => {
+        const row = document.createElement('tr');
+        row.className = 'cart-item';
+        row.setAttribute('data-price', item.precio);
+        row.innerHTML = `
+          <td>
+            <div class="d-flex align-items-center gap-3">
+              <img src="${item.imagen}" class="producto-img" onerror="this.src='imagenes/entrada1.webp'">
+              <div>
+                <p class="mb-0 fw-bold">${item.nombre}</p>
+                <small class="text-muted">${item.precio.toFixed(2)}€ / unidad</small>
+              </div>
+            </div>
+          </td>
+          <td>
+            <div class="cantidad-control">
+              <button class="btn-qty minus">-</button>
+              <span class="qty-value">${item.cantidad}</span>
+              <button class="btn-qty plus">+</button>
+            </div>
+          </td>
+          <td><span class="item-total">${(item.precio * item.cantidad).toFixed(2)}</span>€</td>
+          <td><i class="fas fa-trash-alt remove-item"></i></td>
+        `;
+        row.dataset.nombre = item.nombre;
+        cartBody.appendChild(row);
+      });
+    }
+
+    loadCartFromStorage();
+
     // 1. FUNCIÓN PARA ACTUALIZAR PRECIOS
     function updateTotals() {
       let total = 0;
@@ -179,6 +217,19 @@
     }
 
     // 2. EVENTOS (SUMAR, RESTAR, BORRAR)
+    function saveCartToStorage() {
+      const items = [];
+      document.querySelectorAll('.cart-item').forEach(row => {
+        items.push({
+          nombre: row.dataset.nombre,
+          precio: parseFloat(row.getAttribute('data-price')),
+          cantidad: parseInt(row.querySelector('.qty-value').textContent),
+          imagen: row.querySelector('.producto-img').src
+        });
+      });
+      localStorage.setItem('carrito', JSON.stringify(items));
+    }
+
     cartBody.addEventListener('click', (e) => {
       const row = e.target.closest('.cart-item');
       if (!row) return;
@@ -198,6 +249,7 @@
         row.remove();
       }
 
+      saveCartToStorage();
       updateTotals();
     });
 
@@ -218,6 +270,8 @@
         setTimeout(() => {
             // Borramos todos los productos del HTML
             cartBody.innerHTML = ""; 
+            // Limpiamos el localStorage
+            localStorage.removeItem('carrito');
             // Llamamos a la función de actualizar para que detecte que está vacío y muestre el mensaje
             updateTotals(); 
             

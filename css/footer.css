@@ -17,3 +17,14 @@
 .bg-primary {
     background-color: #2a304e !important; 
 }
+
+.social-icon {
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.social-icon:hover,
+.social-icon:active,
+.social-icon:focus {
+    color: #ff6600 !important;
+    transform: scale(1.1);
+}

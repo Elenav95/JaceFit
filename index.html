@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 
     <script defer src="js-boost/bootstrap.bundle.min.js"></script>
+    <script defer src="js/suscripcion.js"></script>
     <script defer src="index.js"></script>
     <script defer src="js/menu.js"></script>
     <script defer src="js/footer.js"></script>
@@ -96,7 +97,9 @@
                   <li>Acceso exclusivo a nuestra comunidad</li>
                 </ul>
                 <div class="text-center">
-                  <a href="#" class="btn btn-info btn-custom">¡Me apunto!</a>
+                  <button class="btn btn-info btn-custom btn-suscripcion" data-plan="Mensual" data-precio="39">
+                    ¡Me apunto!
+                  </button>
                 </div>
               </div>
             </div>
@@ -117,7 +120,9 @@
                   <li>Descuento del 10% en suplementación en nuestra tienda.</li>
                 </ul>
                 <div class="text-center">
-                  <a href="#" class="btn btn-primary btn-custom">¡Me apunto!</a>
+                  <button class="btn btn-primary btn-custom btn-suscripcion" data-plan="Trimestral" data-precio="99">
+                    ¡Me apunto!
+                  </button>
                 </div>
               </div>
             </div>
@@ -138,7 +143,9 @@
                   <li>Plan de entrenamiento a medida actualizado mensualmente.</li>
                 </ul>
                 <div class="text-center">
-                  <a href="#" class="btn btn-success btn-custom">¡Me apunto!</a>
+                  <button class="btn btn-success btn-custom btn-suscripcion" data-plan="Anual" data-precio="400">
+                    ¡Me apunto!
+                  </button>
                 </div>
               </div>
             </div>
@@ -150,5 +157,25 @@
     <!--Inicio footer-->
     <footer id="footer"></footer>
     <!--Fin footer-->
+
+    <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1100">
+      <div
+        id="liveToast"
+        class="toast align-items-center text-white bg-success"
+        role="alert"
+        aria-live="assertive"
+        aria-atomic="true"
+      >
+        <div class="d-flex">
+          <div class="toast-body"><i class="fas fa-check-circle me-2"></i><span id="toast-message"></span></div>
+          <button
+            type="button"
+            class="btn-close btn-close-white me-2 m-auto"
+            data-bs-dismiss="toast"
+            aria-label="Close"
+          ></button>
+        </div>
+      </div>
+    </div>
   </body>
 </html>
