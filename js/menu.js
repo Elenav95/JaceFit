@@ -1,47 +1,55 @@
 // Cargar el menú al iniciar
 loadMenu();
 
-/**
- * verifica si hay un token válido y redirige según corresponda
- */
+//  Verifica sesión PHP y redirige según corresponda
 function checkToken() {
-  if (isTokenValid()) {
-    window.location.href = 'userpage.html';
-  } else {
-    window.location.href = 'login.html';
-  }
+  fetch('/php/check_sesion.php')
+    .then((res) => res.json())
+    .then((data) => {
+      if (data.logueado) {
+        window.location.href = 'perfil.html';
+      } else {
+        window.location.href = 'login.html';
+      }
+    });
 }
 
-/**
- * Carga el menú dinámicamente desde el archivo HTML
- */
+//  Actualiza el tooltip del icono con el nombre si está logueado
+function actualizarIconoUsuario() {
+  fetch('/php/check_sesion.php')
+    .then((res) => res.json())
+    .then((data) => {
+      const loginBtn = document.getElementById('login');
+      if (!loginBtn) return;
+
+      if (data.logueado) {
+        // Añadimos el nombre como tooltip al icono
+        loginBtn.setAttribute('title', `Hola, ${data.nombre}`);
+      }
+    });
+}
+
+// Carga el menú dinámicamente desde el archivo HTML
 function loadMenu() {
   fetch('componentes/menu.html')
     .then((response) => {
-      if (!response.ok) {
-        throw new Error('Error al cargar el menú');
-      }
+      if (!response.ok) throw new Error('Error al cargar el menú');
       return response.text();
     })
     .then((html) => {
-      // Insertar el HTML del menú
       const menuContainer = document.getElementById('menu');
       menuContainer.innerHTML = html;
 
-      // Inicializar eventos después de cargar el menú
       initMenuEvents();
-
-      // Resaltar la página actual
       highlightCurrentPage();
+      actualizarIconoUsuario();
     })
     .catch((error) => {
       console.error('Error al cargar el menú:', error);
     });
 }
 
-/**
- * Inicializa todos los eventos del menú
- */
+//  Inicializa todos los eventos del menú
 function initMenuEvents() {
   // Evento para el botón de login
   const loginBtn = document.getElementById('login');
@@ -67,9 +75,7 @@ function initMenuEvents() {
   });
 }
 
-/**
- * Resalta la página actual en el menú
- */
+//  Resalta la página actual en el menú
 function highlightCurrentPage() {
   // Obtener la ruta actual
   const ruta = window.location.pathname;
@@ -94,9 +100,7 @@ function highlightCurrentPage() {
   }
 }
 
-/**
- * Alterna la visibilidad del menú hamburguesa
- */
+//  Alterna la visibilidad del menú hamburguesa
 function toggleMenu() {
   const menuNav = document.getElementById('menuNav');
   const menuIcon = document.getElementById('menuIcon');
@@ -116,9 +120,7 @@ function toggleMenu() {
   }
 }
 
-/**
- * Cerrar el menú móvil al hacer click fuera de él
- */
+//  Cerrar el menú móvil al hacer click fuera de él
 document.addEventListener('click', (event) => {
   const menuNav = document.getElementById('menuNav');
   const btnMenu = document.getElementById('btnmenu');

@@ -1,46 +1,69 @@
 <?php
+
 include("conexion.php");
 
 if (!empty($_POST["btnregistrar"])) {
+
     if (!empty($_POST["nombre"]) && !empty($_POST["correo"]) && !empty($_POST["password"])) {
 
-        $nombre = $_POST["nombre"];
-        $apellidos = $_POST["apellidos"];
-        $correo = $_POST["correo"];
-        $password = $_POST["password"];
+        $nombre    = trim($_POST["nombre"]);
+        $apellidos = trim($_POST["apellidos"]);
+        $correo    = trim($_POST["correo"]);
+        $telefono  = trim($_POST["telefono"] ?? "");
+        $password  = $_POST["password"];
+        $password2 = $_POST["confirmPassword"] ?? "";
 
-        $sql = $conexion->query("INSERT INTO usuarios (nombre, apellidos, correo, contraseña) VALUES ('$nombre', '$apellidos', '$correo', '$password')");
+        // validaciones
+        if (!filter_var($correo, FILTER_VALIDATE_EMAIL)) {
+            header("location: ../signup.html?error=email");
+            exit();
+        }
 
-        if ($sql == 1) {
-            echo '<div style="color:green;">Usuario registrado correctamente</div>';
+        if ($password !== $password2) {
+            header("location: ../signup.html?error=password");
+            exit();
+        }
+
+        if (strlen($password) < 6) {
+            header("location: ../signup.html?error=short");
+            exit();
+        }
+
+        // verificando que el email no esté registrado
+        $check = $conexion->prepare("SELECT id FROM usuarios WHERE email = ?");
+        $check->execute([$correo]);
+
+        if ($check->fetch()) {
+            header("location: ../signup.html?error=existe");
+            exit();
+        }
+
+        // encriptamos contraseña
+        $passwordHash = password_hash($password, PASSWORD_DEFAULT);
+
+        // insertamos en la BD
+        $stmt = $conexion->prepare("
+            INSERT INTO usuarios (nombre, apellidos, email, telefono, password) 
+            VALUES (?, ?, ?, ?, ?)
+        ");
+
+        $resultado = $stmt->execute([
+            $nombre,
+            $apellidos,
+            $correo,
+            $telefono,
+            $passwordHash
+        ]);
+
+        if ($resultado) {
+            header("location: ../login.html?registro=ok");
+            exit();
         } else {
-            echo '<div style="color:red;">Error al registrar</div>';
+            header("location: ../signup.html?error=bd");
+            exit();
         }
     } else {
-        echo '<div style="color:orange;">Por favor, rellena todos los campos</div>';
+        header("location: ../signup.html?error=campos");
+        exit();
     }
 }
-?>
-
-<!-- <!DOCTYPE html>
-<html lang="es">
-
-<head>
-    <meta charset="UTF-8">
-    <title>Registro Jacefit</title>
-</head>
-
-<body>
-    <h2>Crear Cuenta</h2>
-    <form method="POST" action="">
-        Nombre: <input type="text" name="nombre"><br><br>
-        Apellidos: <input type="text" name="apellidos"><br><br>
-        Correo: <input type="email" name="correo"><br><br>
-        Contraseña: <input type="password" name="password"><br><br>
-        <input type="submit" value="Registrarme" name="btnregistrar">
-    </form>
-    <br>
-    <a href="php/login.php">¿Ya tienes cuenta? Logueate aquí</a>
-</body>
-
-</html> -->
