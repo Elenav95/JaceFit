@@ -13,7 +13,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 
     <script defer src="js-boost/bootstrap.bundle.min.js"></script>
-    <script defer src="index.js"></script>
     <script defer src="js/menu.js"></script>
     <script defer src="js/footer.js"></script>
 
@@ -118,11 +117,10 @@
     <main class="tienda-main">
       <div class="container">
         <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-5 justify-content-center">
-          
           <div class="col">
             <a href="producto.html" class="product-card-link">
               <div class="product-card shadow-blue">
-                <div class="product-wishlist" onclick="event.preventDefault();">
+                <div class="product-wishlist" onclick="event.preventDefault()">
                   <i class="far fa-heart"></i>
                 </div>
                 <div class="product-image">
@@ -145,7 +143,7 @@
           <div class="col">
             <a href="producto.html" class="product-card-link">
               <div class="product-card shadow-blue">
-                <div class="product-wishlist" onclick="event.preventDefault();">
+                <div class="product-wishlist" onclick="event.preventDefault()">
                   <i class="far fa-heart"></i>
                 </div>
                 <div class="product-image">
@@ -168,7 +166,7 @@
           <div class="col">
             <a href="producto.html" class="product-card-link">
               <div class="product-card shadow-blue">
-                <div class="product-wishlist" onclick="event.preventDefault();">
+                <div class="product-wishlist" onclick="event.preventDefault()">
                   <i class="far fa-heart"></i>
                 </div>
                 <div class="product-image">
@@ -191,7 +189,7 @@
           <div class="col">
             <a href="producto.html" class="product-card-link">
               <div class="product-card shadow-blue">
-                <div class="product-wishlist" onclick="event.preventDefault();">
+                <div class="product-wishlist" onclick="event.preventDefault()">
                   <i class="far fa-heart"></i>
                 </div>
                 <div class="product-image">
@@ -210,7 +208,6 @@
               </div>
             </a>
           </div>
-
         </div>
       </div>
     </main>
@@ -240,7 +237,7 @@
         // Evitamos que nos lleve a la página del producto al hacer clic en añadir
         event.preventDefault();
         event.stopPropagation();
-        
+
         document.getElementById('cartSidebar').classList.add('active');
         document.getElementById('sidebarOverlay').classList.add('active');
       }

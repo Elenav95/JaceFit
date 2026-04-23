@@ -2,7 +2,10 @@
 
 include("conexion.php");
 
-if (!empty($_POST["btnregistrar"])) {
+
+
+// Comprobamos que el formulario fue enviado por POST
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     if (!empty($_POST["nombre"]) && !empty($_POST["correo"]) && !empty($_POST["password"])) {
 
@@ -12,6 +15,9 @@ if (!empty($_POST["btnregistrar"])) {
         $telefono  = trim($_POST["telefono"] ?? "");
         $password  = $_POST["password"];
         $password2 = $_POST["confirmPassword"] ?? "";
+
+
+
 
         // validaciones
         if (!filter_var($correo, FILTER_VALIDATE_EMAIL)) {
