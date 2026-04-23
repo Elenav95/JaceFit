@@ -1,0 +1,368 @@
+/* Perfil Layout */
+.perfil-main {
+  background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%);
+  min-height: calc(100vh - 200px);
+  padding-bottom: 2rem;
+}
+
+/* Cabecera de bienvenida */
+.perfil-header {
+  text-align: center;
+  padding: 1.5rem 0 2rem;
+  margin-bottom: 1rem;
+}
+
+.perfil-header h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #08328d;
+  margin: 0;
+}
+
+.perfil-header h1 span {
+  color: #9b5e02;
+}
+
+/* Layout de dos columnas */
+.perfil-layout {
+  display: flex;
+  gap: 1.5rem;
+  align-items: stretch;
+  min-height: 400px;
+}
+
+/* Sidebar - Columna izquierda */
+.perfil-sidebar {
+  flex: 0 0 260px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(199, 25, 25, 0.08);
+  padding: 1rem 0;
+  position: sticky;
+  top: 100px;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  height: 400px;
+}
+
+.perfil-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0 0.75rem;
+}
+
+.perfil-option {
+  background: transparent;
+  border: none;
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #555;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+}
+
+.perfil-option:hover {
+  background: rgba(8, 50, 141, 0.08);
+  color: #0b43bd;
+  padding-left: 20px;
+}
+
+.perfil-option.active {
+  background: linear-gradient(135deg, #08328d, #0a4ba8);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(8, 50, 141, 0.3);
+}
+
+.perfil-option.active:hover {
+  background: linear-gradient(135deg, #08328d, #0a4ba8);
+  color: #fff;
+  padding-left: 16px;
+}
+
+.perfil-option i {
+  width: 20px;
+  text-align: center;
+}
+
+/* Contenido - Columna derecha */
+.perfil-contenido {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Secciones */
+.perfil-section {
+  display: none;
+}
+
+.perfil-section.active {
+  display: block;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Sección header */
+.section-header {
+  margin-bottom: 1rem;
+}
+
+.section-header h2 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #08328d;
+  margin: 0;
+  display: flex;
+  align-items: center;
+}
+
+/* Tarjeta de contenido */
+.section-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  padding: 1.5rem;
+  min-height: 350px;
+}
+
+/* Formularios */
+.perfil-form .form-label {
+  font-weight: 500;
+  color: #333;
+  font-size: 0.9rem;
+  margin-bottom: 0.35rem;
+}
+
+.perfil-form .form-control {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 0.65rem 1rem;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+}
+
+.perfil-form .form-control:focus {
+  border-color: #08328d;
+  box-shadow: 0 0 0 3px rgba(8, 50, 141, 0.15);
+}
+
+.perfil-form .form-control::placeholder {
+  color: #aaa;
+}
+
+/* Botón principal */
+.btn-perfil {
+  background: linear-gradient(135deg, #08328d, #0a4ba8);
+  border: none;
+  border-radius: 25px;
+  padding: 10px 30px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+  margin-top: 1.5rem;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.btn-perfil:hover {
+  background: linear-gradient(135deg, #0a4ba8, #08328d);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 20px rgba(8, 50, 141, 0.4);
+  color: #fff;
+}
+
+.btn-perfil:active {
+  transform: translateY(0);
+}
+
+/* Estado de carga */
+.perfil-section.loading .section-card {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* Pedidos */
+.pedidos-list .text-center {
+  color: #666;
+}
+
+.pedidos-list .fa-3x {
+  color: #ccc;
+  font-size: 3rem;
+}
+
+.pedidos-list .btn-outline-primary {
+  border: 2px solid #08328d;
+  color: #08328d;
+  border-radius: 25px;
+  padding: 8px 24px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.pedidos-list .btn-outline-primary:hover {
+  background: #08328d;
+  color: #fff;
+}
+
+/* Tarjetas de pedido */
+.pedido-card {
+  background: #f8f9fa;
+  border: 1px solid #e9ecef;
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  transition: all 0.3s ease;
+}
+
+.pedido-card:hover {
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transform: translateX(4px);
+}
+
+.pedido-card strong {
+  color: #08328d;
+}
+
+.pedido-card .badge {
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  text-transform: capitalize;
+}
+
+/* Toast */
+#toast-perfil.toast {
+  border-radius: 8px;
+}
+
+#toast-perfil.toast.bg-success {
+  background: linear-gradient(135deg, #28a745, #20c997) !important;
+}
+
+#toast-perfil.toast.bg-danger {
+  background: linear-gradient(135deg, #dc3545, #c82333) !important;
+}
+
+/* Responsive */
+@media (max-width: 991px) {
+  .perfil-layout {
+    flex-direction: column;
+  }
+
+  .perfil-sidebar {
+    flex: 1;
+    width: 100%;
+    position: static;
+  }
+
+  .perfil-nav {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 0 0.75rem;
+    gap: 0.5rem;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .perfil-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .perfil-option {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding: 10px 14px;
+    font-size: 0.85rem;
+  }
+
+  .perfil-option:hover,
+  .perfil-option.active:hover {
+    padding-left: 14px;
+  }
+
+  .perfil-option i {
+    margin-right: 0;
+  }
+
+  .perfil-option span {
+    display: none;
+  }
+
+  .perfil-option::after {
+    content: attr(data-short);
+    display: none;
+  }
+
+  /* En móvil mostrar solo icono */
+  .perfil-option {
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 16px;
+  }
+
+  .perfil-option i {
+    font-size: 1.2rem;
+    margin: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .perfil-header h1 {
+    font-size: 1.4rem;
+  }
+
+  .perfil-sidebar {
+    padding: 0.75rem 0;
+  }
+
+  .section-card {
+    padding: 1rem;
+  }
+
+  .section-header h2 {
+    font-size: 1.1rem;
+  }
+
+  .perfil-form .row .col-md-6,
+  .perfil-form .row .col-12 {
+    margin-bottom: 0.5rem;
+  }
+}
+
+/* Animación de carga */
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.loading {
+  animation: pulse 1.5s ease-in-out infinite;
+}

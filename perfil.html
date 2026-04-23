@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mi Perfil - JACEFIT</title>
+    <link rel="icon" type="image/x-icon" href="imagenes/favicon.png" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link href="css-boost/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="css/menu.css" />
+    <link rel="stylesheet" href="css/footer.css" />
+    <link rel="stylesheet" href="css/perfil.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <script defer src="js-boost/bootstrap.bundle.min.js"></script>
+    <script defer src="js/perfil.js"></script>
+    <script defer src="js/menu.js"></script>
+    <script defer src="js/footer.js"></script>
+  </head>
+
+  <body>
+    <!-- Banner -->
+    <div class="bg-primary-subtle text-center">
+      <p class="font-monospace m-0 py-2">ENVÍOS gratis DESDE 45€ | ELIGE TU PLAN DE SUSCRIPCIÓN</p>
+    </div>
+
+    <!-- Menú -->
+    <nav id="menu"></nav>
+
+    <!-- Contenido principal -->
+    <main class="perfil-main">
+      <div class="container py-4">
+        <!-- Cabecera de bienvenida -->
+        <div class="perfil-header">
+          <h1 id="bienvenida">Bienvenido/a a tu perfil</h1>
+        </div>
+
+        <!-- Layout de dos columnas -->
+        <div class="perfil-layout">
+          <!-- Columna izquierda: Menú de opciones -->
+          <aside class="perfil-sidebar">
+            <nav class="perfil-nav">
+              <button class="perfil-option active" data-section="mis-datos">
+                <i class="fas fa-user me-2"></i>Mis datos
+              </button>
+              <button class="perfil-option" data-section="direccion">
+                <i class="fas fa-map-marker-alt me-2"></i>Dirección
+              </button>
+              <button class="perfil-option" data-section="pedidos">
+                <i class="fas fa-box me-2"></i>Pedidos
+              </button>
+              <button class="perfil-option" data-section="password">
+                <i class="fas fa-lock me-2"></i>Cambiar contraseña
+              </button>
+            </nav>
+          </aside>
+
+          <!-- Columna derecha: Contenido dinámico -->
+          <section class="perfil-contenido">
+            <!-- Mis datos -->
+            <div id="mis-datos" class="perfil-section active">
+              <div class="section-header">
+                <h2><i class="fas fa-user me-2"></i>Mis datos</h2>
+              </div>
+              <div class="section-card">
+                <form id="form-datos" class="perfil-form">
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label for="nombre" class="form-label">Nombre</label>
+                      <input type="text" class="form-control" id="nombre" name="nombre" required />
+                    </div>
+                    <div class="col-md-6">
+                      <label for="apellidos" class="form-label">Apellidos</label>
+                      <input type="text" class="form-control" id="apellidos" name="apellidos" required />
+                    </div>
+                    <div class="col-md-6">
+                      <label for="email" class="form-label">Email</label>
+                      <input type="email" class="form-control" id="email" name="email" required />
+                    </div>
+                    <div class="col-md-6">
+                      <label for="telefono" class="form-label">Teléfono</label>
+                      <input type="tel" class="form-control" id="telefono" name="telefono" />
+                    </div>
+                    <div class="col-12">
+                      <button type="submit" class="btn btn-primary btn-perfil">
+                        Guardar cambios
+                      </button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <!-- Dirección -->
+            <div id="direccion" class="perfil-section">
+              <div class="section-header">
+                <h2><i class="fas fa-map-marker-alt me-2"></i>Dirección</h2>
+              </div>
+              <div class="section-card">
+                <form id="form-direccion" class="perfil-form">
+                  <div class="row g-3">
+                    <div class="col-12">
+                      <label for="direccion" class="form-label">Dirección</label>
+                      <input type="text" class="form-control" id="direccion" name="direccion" />
+                    </div>
+                    <div class="col-md-4">
+                      <label for="codigo_postal" class="form-label">Código Postal</label>
+                      <input type="text" class="form-control" id="codigo_postal" name="codigo_postal" />
+                    </div>
+                    <div class="col-md-4">
+                      <label for="ciudad" class="form-label">Ciudad</label>
+                      <input type="text" class="form-control" id="ciudad" name="ciudad" />
+                    </div>
+                    <div class="col-md-4">
+                      <label for="provincia" class="form-label">Provincia</label>
+                      <input type="text" class="form-control" id="provincia" name="provincia" />
+                    </div>
+                    <div class="col-12">
+                      <button type="submit" class="btn btn-primary btn-perfil">
+                        Guardar dirección
+                      </button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <!-- Pedidos -->
+            <div id="pedidos" class="perfil-section">
+              <div class="section-header">
+                <h2><i class="fas fa-box me-2"></i>Mis pedidos</h2>
+              </div>
+              <div class="section-card">
+                <div id="lista-pedidos" class="pedidos-list">
+                  <div class="text-center text-muted py-5">
+                    <i class="fas fa-shopping-bag fa-3x mb-3"></i>
+                    <p>No tienes pedidos aún</p>
+                    <a href="tienda.html" class="btn btn-outline-primary">Ir a la tienda</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Cambiar contraseña -->
+            <div id="password" class="perfil-section">
+              <div class="section-header">
+                <h2><i class="fas fa-lock me-2"></i>Cambiar contraseña</h2>
+              </div>
+              <div class="section-card">
+                <form id="form-password" class="perfil-form">
+                  <div class="row g-3">
+                    <div class="col-12">
+                      <label for="password_actual" class="form-label">Contraseña actual</label>
+                      <input type="password" class="form-control" id="password_actual" name="password_actual" required />
+                    </div>
+                    <div class="col-md-6">
+                      <label for="password_nueva" class="form-label">Nueva contraseña</label>
+                      <input type="password" class="form-control" id="password_nueva" name="password_nueva" required />
+                    </div>
+                    <div class="col-md-6">
+                      <label for="password_confirmar" class="form-label">Confirmar contraseña</label>
+                      <input type="password" class="form-control" id="password_confirmar" name="password_confirmar" required />
+                    </div>
+                    <div class="col-12">
+                      <button type="submit" class="btn btn-primary btn-perfil">
+                        Cambiar contraseña
+                      </button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer id="footer"></footer>
+
+    <!-- Toast para notificaciones -->
+    <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1100">
+      <div id="toast-perfil" class="toast align-items-center text-white" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="d-flex">
+          <div class="toast-body"><span id="toast-mensaje"></span></div>
+          <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

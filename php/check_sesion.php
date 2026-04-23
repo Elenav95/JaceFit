@@ -9,5 +9,5 @@ if (isset($_SESSION["id"])) {
         "rol"      => $_SESSION["rol"]
     ]);
 } else {
-    echo json_encode(["logueado" => false]);
+    echo json_encode(["logueado" => false]); // para probar en local cambiar a true
 }

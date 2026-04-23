@@ -237,30 +237,31 @@
 
 /* BOTÓN INSCRÍBETE */
 .btn-inscribete {
-  background-color: #9b5e02;
+  background: linear-gradient(135deg, #9b5e02, #b8781a);
   color: #fff;
-  padding: 8px 20px;
+  padding: 10px 30px;
   border-radius: 25px;
   text-decoration: none;
   font-size: 0.9rem;
   font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
   transition: all 0.3s ease;
   white-space: nowrap;
-  border: 2px solid #08328d;
-  margin-right: 1rem; /
+  border: 2px solid #9b5e02;
+  display: inline-block;
 }
 
 .btn-inscribete:hover {
-  background-color: #052056;
-  border-color: #052056;
+  background: linear-gradient(135deg, #b8781a, #9b5e02);
+  border-color: #b8781a;
   color: #fff;
   transform: translateY(-2px);
-  box-shadow: 0 4px 8px rgba(8, 50, 141, 0.3);
+  box-shadow: 0 5px 20px rgba(155, 94, 2, 0.4);
 }
 
 .btn-inscribete:active {
   transform: translateY(0);
-  box-shadow: 0 2px 4px rgba(8, 50, 141, 0.2);
 }
 
 /* RESPONSIVE  DESKTOP (LG: 992px+) */

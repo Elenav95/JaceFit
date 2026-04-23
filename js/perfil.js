@@ -1,0 +1,294 @@
+document.addEventListener('DOMContentLoaded', function () {
+  inicializarPerfil();
+});
+
+function inicializarPerfil() {
+  verificarSesion();
+  configurarNavegacion();
+  configurarFormularios();
+}
+
+function verificarSesion() {
+  fetch('/php/check_sesion.php', {
+    credentials: 'include',
+  })
+    .then((response) => response.json())
+    .then((data) => {
+      if (data.logueado) {
+        actualizarBienvenida(data.nombre);
+        cargarDatosUsuario();
+      } else {
+        window.location.href = 'login.html';
+      }
+    })
+    .catch((error) => {
+      console.error('Error al verificar sesión:', error);
+      window.location.href = 'login.html';
+    });
+}
+
+function actualizarBienvenida(nombre) {
+  const bienvenida = document.getElementById('bienvenida');
+  if (bienvenida) {
+    bienvenida.textContent = `Bienvenido/a ${nombre} a tu perfil`;
+  }
+}
+
+function cargarDatosUsuario() {
+  mostrarSeccion('mis-datos');
+
+  fetch('/php/obtener_datos_usuario.php', {
+    credentials: 'include',
+  })
+    .then((response) => response.json())
+    .then((data) => {
+      if (data.success) {
+        completarFormulario(data.usuario);
+      }
+    })
+    .catch((error) => {
+      console.error('Error al cargar datos:', error);
+    });
+}
+
+function completarFormulario(usuario) {
+  const campos = {
+    nombre: document.getElementById('nombre'),
+    apellidos: document.getElementById('apellidos'),
+    email: document.getElementById('email'),
+    telefono: document.getElementById('telefono'),
+    direccion: document.getElementById('direccion'),
+    codigo_postal: document.getElementById('codigo_postal'),
+    ciudad: document.getElementById('ciudad'),
+    provincia: document.getElementById('provincia'),
+  };
+
+  for (const [key, elemento] of Object.entries(campos)) {
+    if (elemento && usuario[key] !== undefined) {
+      elemento.value = usuario[key] || '';
+    }
+  }
+}
+
+function configurarNavegacion() {
+  const opciones = document.querySelectorAll('.perfil-option');
+
+  opciones.forEach((opcion) => {
+    opcion.addEventListener('click', function () {
+      const seccion = this.dataset.section;
+      mostrarSeccion(seccion);
+      marcarOpcionActiva(this);
+    });
+  });
+}
+
+function mostrarSeccion(seccionId) {
+  const secciones = document.querySelectorAll('.perfil-section');
+  secciones.forEach((seccion) => {
+    seccion.classList.remove('active');
+  });
+
+  const seccionActiva = document.getElementById(seccionId);
+  if (seccionActiva) {
+    seccionActiva.classList.add('active');
+  }
+
+  if (seccionId === 'pedidos') {
+    cargarPedidos();
+  }
+}
+
+function marcarOpcionActiva(opcion) {
+  const opciones = document.querySelectorAll('.perfil-option');
+  opciones.forEach((opt) => {
+    opt.classList.remove('active');
+  });
+  opcion.classList.add('active');
+}
+
+function configurarFormularios() {
+  const formDatos = document.getElementById('form-datos');
+  const formDireccion = document.getElementById('form-direccion');
+  const formPassword = document.getElementById('form-password');
+
+  if (formDatos) {
+    formDatos.addEventListener('submit', function (e) {
+      e.preventDefault();
+      guardarDatos(this, 'Mis datos');
+    });
+  }
+
+  if (formDireccion) {
+    formDireccion.addEventListener('submit', function (e) {
+      e.preventDefault();
+      guardarDireccion(this);
+    });
+  }
+
+  if (formPassword) {
+    formPassword.addEventListener('submit', function (e) {
+      e.preventDefault();
+      cambiarPassword(this);
+    });
+  }
+}
+
+function guardarDatos(form, tipo) {
+  const formData = new FormData(form);
+
+  fetch('/php/actualizar_datos.php', {
+    method: 'POST',
+    credentials: 'include',
+    body: formData,
+  })
+    .then((response) => response.json())
+    .then((data) => {
+      if (data.success) {
+        mostrarToast(data.message || 'Datos guardados correctamente', 'success');
+        actualizarBienvenida(formData.get('nombre'));
+      } else {
+        mostrarToast(data.message || 'Error al guardar los datos', 'danger');
+      }
+    })
+    .catch((error) => {
+      console.error('Error:', error);
+      mostrarToast('Error al guardar los datos', 'danger');
+    });
+}
+
+function guardarDireccion(form) {
+  const formData = new FormData(form);
+
+  fetch('/php/actualizar_direccion.php', {
+    method: 'POST',
+    credentials: 'include',
+    body: formData,
+  })
+    .then((response) => response.json())
+    .then((data) => {
+      if (data.success) {
+        mostrarToast('Dirección guardada correctamente', 'success');
+      } else {
+        mostrarToast(data.message || 'Error al guardar la dirección', 'danger');
+      }
+    })
+    .catch((error) => {
+      console.error('Error:', error);
+      mostrarToast('Error al guardar la dirección', 'danger');
+    });
+}
+
+function cambiarPassword(form) {
+  const formData = new FormData(form);
+  const nueva = formData.get('password_nueva');
+  const confirmar = formData.get('password_confirmar');
+
+  if (nueva !== confirmar) {
+    mostrarToast('Las contraseñas no coinciden', 'danger');
+    return;
+  }
+
+  if (nueva.length < 6) {
+    mostrarToast('La contraseña debe tener al menos 6 caracteres', 'danger');
+    return;
+  }
+
+  fetch('/php/cambiar_password.php', {
+    method: 'POST',
+    credentials: 'include',
+    body: formData,
+  })
+    .then((response) => response.json())
+    .then((data) => {
+      if (data.success) {
+        mostrarToast('Contraseña cambiada correctamente', 'success');
+        form.reset();
+      } else {
+        mostrarToast(data.message || 'Error al cambiar la contraseña', 'danger');
+      }
+    })
+    .catch((error) => {
+      console.error('Error:', error);
+      mostrarToast('Error al cambiar la contraseña', 'danger');
+    });
+}
+
+function mostrarToast(mensaje, tipo = 'success') {
+  const toastElement = document.getElementById('toast-perfil');
+  const toastMensaje = document.getElementById('toast-mensaje');
+
+  if (!toastElement || !toastMensaje) return;
+
+  toastMensaje.textContent = mensaje;
+  toastElement.classList.remove('bg-success', 'bg-danger');
+  toastElement.classList.add(tipo === 'success' ? 'bg-success' : 'bg-danger');
+
+  const toast = new bootstrap.Toast(toastElement);
+  toast.show();
+}
+
+function cargarPedidos() {
+  const listaPedidos = document.getElementById('lista-pedidos');
+  if (!listaPedidos) return;
+
+  listaPedidos.innerHTML =
+    '<div class="text-center py-5"><div class="spinner-border text-primary" role="status"></div></div>';
+
+  fetch('/php/obtener_pedidos.php', {
+    credentials: 'include',
+  })
+    .then((response) => response.json())
+    .then((data) => {
+      if (data.success && data.pedidos.length > 0) {
+        renderizarPedidos(data.pedidos);
+      } else {
+        listaPedidos.innerHTML = `
+          <div class="text-center text-muted py-5">
+            <i class="fas fa-shopping-bag fa-3x mb-3"></i>
+            <p>No tienes pedidos aún</p>
+            <a href="tienda.html" class="btn btn-outline-primary">Ir a la tienda</a>
+          </div>
+        `;
+      }
+    })
+    .catch((error) => {
+      console.error('Error al cargar pedidos:', error);
+      listaPedidos.innerHTML = '<div class="text-center text-danger py-5">Error al cargar los pedidos</div>';
+    });
+}
+
+function renderizarPedidos(pedidos) {
+  const listaPedidos = document.getElementById('lista-pedidos');
+  if (!listaPedidos) return;
+
+  let html = '<div class="row g-3">';
+
+  pedidos.forEach((pedido) => {
+    const fecha = new Date(pedido.fecha).toLocaleDateString('es-ES');
+    const estadoClass = pedido.estado === 'entregado' ? 'bg-success' : 'bg-warning';
+
+    html += `
+      <div class="col-12">
+        <div class="pedido-card">
+          <div class="row align-items-center">
+            <div class="col-md-3">
+              <strong>Pedido #${pedido.id}</strong>
+            </div>
+            <div class="col-md-3">
+              <small class="text-muted">${fecha}</small>
+            </div>
+            <div class="col-md-3">
+              <span class="badge ${estadoClass}">${pedido.estado}</span>
+            </div>
+            <div class="col-md-3 text-md-end">
+              <strong>${parseFloat(pedido.total).toFixed(2)}€</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  });
+
+  html += '</div>';
+  listaPedidos.innerHTML = html;
+}

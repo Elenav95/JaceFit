@@ -3,7 +3,9 @@ loadMenu();
 
 //  Verifica sesión PHP y redirige según corresponda
 function checkToken() {
-  fetch('/php/check_sesion.php')
+  fetch('/php/check_sesion.php', {
+    credentials: 'include',
+  })
     .then((res) => res.json())
     .then((data) => {
       if (data.logueado) {
@@ -16,7 +18,9 @@ function checkToken() {
 
 //  Actualiza el tooltip del icono con el nombre si está logueado
 function actualizarIconoUsuario() {
-  fetch('/php/check_sesion.php')
+  fetch('/php/check_sesion.php', {
+    credentials: 'include',
+  })
     .then((res) => res.json())
     .then((data) => {
       const loginBtn = document.getElementById('login');
@@ -79,13 +83,13 @@ function initMenuEvents() {
 function highlightCurrentPage() {
   // Obtener la ruta actual
   const ruta = window.location.pathname;
-  const pagina = ruta.split('/').pop() || 'inicio.html';
+  const pagina = ruta.split('/').pop() || 'index.html';
 
   console.log('Página actual:', pagina);
 
   // Objeto de mapeo de páginas a IDs de menú
   const pageMap = {
-    'inicio.html': ['inicio', 'inicio-mobile'],
+    'index.html': ['inicio', 'inicio-mobile'],
     'blog.html': ['blog', 'blog-mobile'],
   };
 
