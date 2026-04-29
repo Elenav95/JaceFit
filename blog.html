@@ -16,7 +16,7 @@
     <script defer src="js-boost/bootstrap.bundle.min.js"></script>
     <script defer src="js/menu.js"></script>
     <script defer src="js/footer.js"></script>
-    <script defer src="js/blog.js"></script>
+    
   </head>
 
   <body>
@@ -41,91 +41,26 @@
 
     <!--Blog Contenido-->
     <section class="container my-5 py-4">
-      <div class="container my-5">
-        <div class="row">
-          <div class="d-flex gap-md-3">
+     <div class="container my-5">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+          <div class="d-flex gap-md-3 flex-wrap">
             <button type="button" class="btn-categoria" onclick="filtrar('all')">Todos</button>
             <button type="button" class="btn-categoria" onclick="filtrar('entrenamiento')">Entrenamiento</button>
             <button type="button" class="btn-categoria" onclick="filtrar('nutricion')">Nutrición</button>
             <button type="button" class="btn-categoria" onclick="filtrar('salud')">Salud</button>
-          </div>
-        </div>
-      </div>
+         </div>
+       </div>
+     </div>
 
       <!--Tarjetas-->
-      <div class="row">
-        <div class="col-md-4 mb-4 filtro-item entrenamiento">
-          <div class="card bg-dark text-white border-0">
-            <img src="imagenes/entrada1.webp" class="card-img" alt="Rutina" />
-            <div class="card-img-overlay d-flex flex-column justify-content-end p-4">
-              <span class="badge bg-primary mb-2 align-self-start">ENTRENAMIENTO</span>
-              <h4 class="card-title fw-bold">5 ejercicios clave para espalda</h4>
-              <p class="card-text">Optimiza tu entrenamiento con estos movimientos esenciales...</p>
-              <a href="articulo.html" class="btn btn-sm btn-outline-light align-self-start mt-2">Leer más</a>
-            </div>
-          </div>
-        </div>
+      <div class="row" id="contenedor-articulos">
+     </div>
 
-        <div class="col-md-4 mb-4 filtro-item nutricion">
-          <div class="card bg-dark text-white border-0">
-            <img src="imagenes/entrada2.webp" class="card-img" alt="Nutrición" />
-            <div class="card-img-overlay d-flex flex-column justify-content-end p-4">
-              <span class="badge bg-success mb-2 align-self-start">NUTRICIÓN</span>
-              <h4 class="card-title fw-bold">Proteína: ¿Cuánta necesitas?</h4>
-              <p class="card-text">Resolvemos tus dudas sobre el suplemento más popular...</p>
-              <a href="..." class="btn btn-sm btn-outline-light align-self-start mt-2">Leer más</a>
-            </div>
-          </div>
-        </div>
+     <script src="js/datos-blog.js"></script>
+      <script src="js/main-blog.js"></script>
 
-        <div class="col-md-4 mb-4 filtro-item salud">
-          <div class="card bg-dark text-white border-0">
-            <img src="imagenes/entrada3.webp" class="card-img" alt="Bienestar" />
-            <div class="card-img-overlay d-flex flex-column justify-content-end p-4">
-              <span class="badge bg-danger mb-2 align-self-start">SALUD</span>
-              <h4 class="card-title fw-bold">Movilidad articular: Tu seguro de vida</h4>
-              <p class="card-text">Evita lesiones y mejora tu rango de movimiento hoy...</p>
-              <a href="..." class="btn btn-sm btn-outline-light align-self-start mt-2">Leer más</a>
-            </div>
-          </div>
-        </div>
 
-        <div class="col-md-4 mb-4 filtro-item entrenamiento">
-          <div class="card bg-dark text-white border-0">
-            <img src="imagenes/entrada4.webp" class="card-img" alt="Rutina" />
-            <div class="card-img-overlay d-flex flex-column justify-content-end p-4">
-              <span class="badge bg-primary mb-2 align-self-start">ENTRENAMIENTO</span>
-              <h4 class="card-title fw-bold">7 ejercicios para entrenar en pareja</h4>
-              <p class="card-text">Entrenar con un amigo lo hace todo más divertido...</p>
-              <a href="..." class="btn btn-sm btn-outline-light align-self-start mt-2">Leer más</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-md-4 mb-4 filtro-item nutricion">
-          <div class="card bg-dark text-white border-0">
-            <img src="imagenes/entrada5.webp" class="card-img" alt="Nutrición" />
-            <div class="card-img-overlay d-flex flex-column justify-content-end p-4">
-              <span class="badge bg-success mb-2 align-self-start">NUTRICION</span>
-              <h4 class="card-title fw-bold">Snacks saludables para antes de entrenar</h4>
-              <p class="card-text">Qué comer para tener energía sin sentir pesadez... ...</p>
-              <a href="..." class="btn btn-sm btn-outline-light align-self-start mt-2">Leer más</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-md-4 mb-4 filtro-item salud">
-          <div class="card bg-dark text-white border-0">
-            <img src="imagenes/entrada6.webp" class="card-img" alt="Bienestar" />
-            <div class="card-img-overlay d-flex flex-column justify-content-end p-4">
-              <span class="badge bg-danger mb-2 align-self-start">SALUD</span>
-              <h4 class="card-title fw-bold">Calzado deportivo: ¿Importa lo que pisas?</h4>
-              <p class="card-text">Elige las zapatillas correctas según tu tipo de entrenamiento......</p>
-              <a href="..." class="btn btn-sm btn-outline-light align-self-start mt-2">Leer más</a>
-            </div>
-          </div>
-        </div>
-      </div>
+      <!--Paginación-->
 
       <nav aria-label="Page navigation example">
         <ul class="pagination justify-content-center">
