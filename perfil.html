@@ -46,11 +46,12 @@
               <button class="perfil-option" data-section="direccion">
                 <i class="fas fa-map-marker-alt me-2"></i>Dirección
               </button>
-              <button class="perfil-option" data-section="pedidos">
-                <i class="fas fa-box me-2"></i>Pedidos
-              </button>
+              <button class="perfil-option" data-section="pedidos"><i class="fas fa-box me-2"></i>Pedidos</button>
               <button class="perfil-option" data-section="password">
                 <i class="fas fa-lock me-2"></i>Cambiar contraseña
+              </button>
+              <button class="perfil-logout" id="btn-cerrar-sesion">
+                <i class="fas fa-sign-out-alt me-2"></i>Cerrar sesión
               </button>
             </nav>
           </aside>
@@ -82,9 +83,7 @@
                       <input type="tel" class="form-control" id="telefono" name="telefono" />
                     </div>
                     <div class="col-12">
-                      <button type="submit" class="btn btn-primary btn-perfil">
-                        Guardar cambios
-                      </button>
+                      <button type="submit" class="btn btn-primary btn-perfil">Guardar cambios</button>
                     </div>
                   </div>
                 </form>
@@ -116,9 +115,7 @@
                       <input type="text" class="form-control" id="provincia" name="provincia" />
                     </div>
                     <div class="col-12">
-                      <button type="submit" class="btn btn-primary btn-perfil">
-                        Guardar dirección
-                      </button>
+                      <button type="submit" class="btn btn-primary btn-perfil">Guardar dirección</button>
                     </div>
                   </div>
                 </form>
@@ -135,7 +132,7 @@
                   <div class="text-center text-muted py-5">
                     <i class="fas fa-shopping-bag fa-3x mb-3"></i>
                     <p>No tienes pedidos aún</p>
-                    <a href="tienda.html" class="btn btn-outline-primary">Ir a la tienda</a>
+                    <a href="tienda.php" class="btn btn-outline-primary">Ir a la tienda</a>
                   </div>
                 </div>
               </div>
@@ -151,7 +148,13 @@
                   <div class="row g-3">
                     <div class="col-12">
                       <label for="password_actual" class="form-label">Contraseña actual</label>
-                      <input type="password" class="form-control" id="password_actual" name="password_actual" required />
+                      <input
+                        type="password"
+                        class="form-control"
+                        id="password_actual"
+                        name="password_actual"
+                        required
+                      />
                     </div>
                     <div class="col-md-6">
                       <label for="password_nueva" class="form-label">Nueva contraseña</label>
@@ -159,12 +162,16 @@
                     </div>
                     <div class="col-md-6">
                       <label for="password_confirmar" class="form-label">Confirmar contraseña</label>
-                      <input type="password" class="form-control" id="password_confirmar" name="password_confirmar" required />
+                      <input
+                        type="password"
+                        class="form-control"
+                        id="password_confirmar"
+                        name="password_confirmar"
+                        required
+                      />
                     </div>
                     <div class="col-12">
-                      <button type="submit" class="btn btn-primary btn-perfil">
-                        Cambiar contraseña
-                      </button>
+                      <button type="submit" class="btn btn-primary btn-perfil">Cambiar contraseña</button>
                     </div>
                   </div>
                 </form>
@@ -180,10 +187,21 @@
 
     <!-- Toast para notificaciones -->
     <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1100">
-      <div id="toast-perfil" class="toast align-items-center text-white" role="alert" aria-live="assertive" aria-atomic="true">
+      <div
+        id="toast-perfil"
+        class="toast align-items-center text-white"
+        role="alert"
+        aria-live="assertive"
+        aria-atomic="true"
+      >
         <div class="d-flex">
           <div class="toast-body"><span id="toast-mensaje"></span></div>
-          <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+          <button
+            type="button"
+            class="btn-close btn-close-white me-2 m-auto"
+            data-bs-dismiss="toast"
+            aria-label="Close"
+          ></button>
         </div>
       </div>
     </div>

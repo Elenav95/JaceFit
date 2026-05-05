@@ -1,96 +1,69 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JACEFIT - Blog</title>
+    <link rel="icon" type="image/x-icon" href="imagenes/favicon.png" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link href="css-boost/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="css/menu.css" />
+    <link rel="stylesheet" href="css/footer.css" />
+    <link rel="stylesheet" href="css/blog.css" />
+    <link rel="stylesheet" href="css/articulo.css" />
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JACEFIT - Blog</title>
-  <link rel="icon" type="image/x-icon" href="imagenes/favicon.png" />
-  <link rel="stylesheet" href="css/style.css" />
-  <link href="css-boost/bootstrap.min.css" rel="stylesheet" />
-  <link rel="stylesheet" href="css/menu.css" />
-  <link rel="stylesheet" href="css/footer.css" />
-  <link rel="stylesheet" href="css/blog.css" />
-  <link rel="stylesheet" href="css/articulo.css" />
+    <script defer src="js-boost/bootstrap.bundle.min.js"></script>
+    <script defer src="js/menu.js"></script>
+    <script defer src="js/footer.js"></script>
+    <script defer src="js/datos-blog.js"></script>
+    <script defer src="js/articulo.js"></script>
+  </head>
 
-  <script defer src="js-boost/bootstrap.bundle.min.js"></script>
-  <script defer src="js/menu.js"></script>
-  <script defer src="js/footer.js"></script>
-  <script src="js/datos-blog.js"></script>
-</head>
-
-<body>
-  <div class="bg-primary-subtle text-center">
-    <p class="font-monospace">ENVÍOS GRATIS DESDE 45€ | ELIGE TU PLAN DE SUSCRIPCIÓN</p>
-  </div>
-
-  <nav id="menu"></nav>
-
-  <div class="container ruta-navegacion">
-    <div class="d-flex align-items-center">
-      <a href="inicio.html">Inicio</a>
-      <span class="separador"><</span>
-      <a href="blog.html">Blog</a>
-      <span class="separador"><</span>
-      <span id="breadcrumb-titulo" class="text-muted">Cargando...</span>
-    </div>
-  </div> 
-
-  <main class="container mb-5">
-    <div class="contenedor-banner">
-      <img id="art-img" src="" class="foto-banner" alt="Imagen del artículo">
+  <body>
+    <div class="bg-primary-subtle text-center">
+      <p class="font-monospace">ENVÍOS GRATIS DESDE 45€ | ELIGE TU PLAN DE SUSCRIPCIÓN</p>
     </div>
 
-    <div class="row justify-content-center">
-      <div class="col-lg-10">
-        
-        <header class="text-center mb-5">
-          <h1 id="art-titulo" class="titulo-articulo"></h1>
-          <p class="text-muted">Publicado el <span id="art-fecha"></span> . Por <strong id="art-autor"></strong></p>
-        </header>
+    <nav id="menu"></nav>
 
-        <article id="art-contenido" class="contenido-texto">
-          </article>
+    <div class="container ruta-navegacion">
+      <div class="d-flex align-items-center">
+        <a href="inicio.html">Inicio</a>
+        <span class="separador"><</span>
+        <a href="blog.html">Blog</a>
+        <span class="separador"><</span>
+        <span id="breadcrumb-titulo" class="text-muted">Cargando...</span>
+      </div>
+    </div>
 
-        <hr class="my-5">
-        
-        <div class="d-flex align-items-center mt-4">
-          <div class="perfil">J</div>
-          <div>
-            <p class="mb-0"><strong>Escrito por Jace</strong></p>
-            <small class="text-muted">Estudiante de fitness y responsable del blog.</small>
+    <main class="container mb-5">
+      <div class="contenedor-banner">
+        <img id="art-img" src="" class="foto-banner" alt="Imagen del artículo" />
+      </div>
+
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          <header class="text-center mb-5">
+            <h1 id="art-titulo" class="titulo-articulo"></h1>
+            <p class="text-muted">Publicado el <span id="art-fecha"></span> . Por <strong id="art-autor"></strong></p>
+          </header>
+
+          <article id="art-contenido" class="contenido-texto"></article>
+
+          <hr class="my-5" />
+
+          <div class="d-flex align-items-center mt-4">
+            <div class="perfil">J</div>
+            <div>
+              <p class="mb-0"><strong>Escrito por Jace</strong></p>
+              <small class="text-muted">Estudiante de fitness y responsable del blog.</small>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </main>
+    </main>
 
-  <nav id="footer"></nav>
+    <nav id="footer"></nav>
 
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-        // 1. Capturamos el ID que viene en la URL (?id=1)
-        const params = new URLSearchParams(window.location.search);
-        const idArticulo = parseInt(params.get('id'));
-
-        // 2. Buscamos el objeto en el array (que está en datos-blog.js)
-        const articulo = articulos.find(a => a.id === idArticulo);
-
-        // 3. Si existe, rellenamos los campos
-        if (articulo) {
-            document.title = `JACEFIT - ${articulo.titulo}`;
-            document.getElementById('breadcrumb-titulo').innerText = articulo.titulo;
-            document.getElementById('art-titulo').innerText = articulo.titulo;
-            document.getElementById('art-img').src = articulo.imagen;
-            document.getElementById('art-fecha').innerText = articulo.fecha;
-            document.getElementById('art-autor').innerText = articulo.autor;
-            document.getElementById('art-contenido').innerHTML = articulo.contenido;
-        } else {
-            // Si el ID no existe, enviamos al usuario de vuelta al blog
-            document.getElementById('art-contenido').innerHTML = "<h2>Artículo no encontrado</h2><a href='blog.html'>Volver al blog</a>";
-        }
-    });
-  </script>
-</body>
+  </body>
 </html>
-

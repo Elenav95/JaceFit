@@ -5,6 +5,7 @@ $password   = "pryNSHBDyvDEcm5bazUC";
 $base_datos = "uqepgqcz_jacefit";
 $charset    = "utf8mb4"; // Codificación: soporta tildes, eñes y emojis
 
+
 // opciones de seguridad, de como queremos que se comporte la conexión
 
 $opciones = [

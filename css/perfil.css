@@ -91,6 +91,31 @@
   text-align: center;
 }
 
+.perfil-logout {
+  background: linear-gradient(135deg, #ff5722, #e64a19);
+  border: none;
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #fff;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  margin-top: auto;
+  box-shadow: 0 2px 8px rgba(255, 87, 34, 0.2);
+}
+
+.perfil-logout:hover {
+  background: linear-gradient(135deg, #e64a19, #d84315);
+  color: #fff;
+  padding-left: 20px;
+  box-shadow: 0 6px 16px rgba(255, 87, 34, 0.4);
+  transform: translateY(-1px);
+}
+
 /* Contenido - Columna derecha */
 .perfil-contenido {
   flex: 1;

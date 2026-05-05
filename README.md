@@ -4,7 +4,7 @@
 
 ## Estructura
 
-- **4 páginas HTML**: `index.html`, `blog.html`, `suscripcion.html`, `tienda.html`
+- **4 páginas HTML**: `index.html`, `blog.html`, `suscripcion.html`, `tienda.php`
 - **Componentes reutilizables**: Menú y Footer cargados dinámicamente
 - **CSS personalizado**: Estilos propios en `css/` además de Bootstrap
 
@@ -13,7 +13,7 @@
 1. **index.html**: Banner, información sobre el gimnasio, planes de suscripción (mensual/trimestral/anual)
 2. **blog.html**: Artículos sobre entrenamiento, nutrición y salud con filtros por categoría
 3. **suscripcion.html**: Planes de membresía con precios (39€/mes, 99€/trimestre, 400€/año)
-4. **tienda.html**: Página en desarrollo
+4. **tienda.php**: Página en desarrollo
 
 ## Tecnologías
 

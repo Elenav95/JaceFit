@@ -6,6 +6,7 @@ function inicializarPerfil() {
   verificarSesion();
   configurarNavegacion();
   configurarFormularios();
+  configurarLogout();
 }
 
 function verificarSesion() {
@@ -104,6 +105,25 @@ function marcarOpcionActiva(opcion) {
     opt.classList.remove('active');
   });
   opcion.classList.add('active');
+}
+
+function configurarLogout() {
+  const btnCerrarSesion = document.getElementById('btn-cerrar-sesion');
+  if (btnCerrarSesion) {
+    btnCerrarSesion.addEventListener('click', function () {
+      fetch('/php/cerrar_sesion.php', {
+        method: 'POST',
+        credentials: 'include',
+      })
+        .then(() => {
+          window.location.href = 'login.html';
+        })
+        .catch((error) => {
+          console.error('Error al cerrar sesión:', error);
+          window.location.href = 'login.html';
+        });
+    });
+  }
 }
 
 function configurarFormularios() {
@@ -246,7 +266,7 @@ function cargarPedidos() {
           <div class="text-center text-muted py-5">
             <i class="fas fa-shopping-bag fa-3x mb-3"></i>
             <p>No tienes pedidos aún</p>
-            <a href="tienda.html" class="btn btn-outline-primary">Ir a la tienda</a>
+            <a href="tienda.php" class="btn btn-outline-primary">Ir a la tienda</a>
           </div>
         `;
       }

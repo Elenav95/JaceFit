@@ -1,0 +1,37 @@
+function openCartMenu(event) {
+  // Evitamos que nos lleve a la página del producto al hacer clic en añadir
+  event.preventDefault();
+  event.stopPropagation();
+
+  // Obtener datos del producto desde el botón
+  const btn = event.currentTarget;
+  const nombre = btn.getAttribute('data-nombre');
+  const precio = parseFloat(btn.getAttribute('data-precio'));
+  const imagen = btn.getAttribute('data-imagen');
+
+  // Añadir al carrito en localStorage
+  let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+  const existente = carrito.find((item) => item.nombre === nombre);
+
+  if (existente) {
+    existente.cantidad += 1;
+  } else {
+    carrito.push({
+      nombre: nombre,
+      precio: precio,
+      cantidad: 1,
+      imagen: imagen,
+    });
+  }
+
+  localStorage.setItem('carrito', JSON.stringify(carrito));
+
+  // Mostrar el sidebar del carrito
+  document.getElementById('cartSidebar').classList.add('active');
+  document.getElementById('sidebarOverlay').classList.add('active');
+}
+
+function closeCartMenu() {
+  document.getElementById('cartSidebar').classList.remove('active');
+  document.getElementById('sidebarOverlay').classList.remove('active');
+}

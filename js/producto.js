@@ -75,9 +75,28 @@ const addBtn = document.querySelector('.btn-anadir');
 
 if (addBtn) {
   addBtn.addEventListener('click', function () {
-    // Obtiene la cantidad seleccionada y el nombre del producto
-    const cantidad = document.getElementById('cantidad').value;
-    const productoNombre = document.querySelector('.producto-titulo').textContent;
+    // Obtener datos del producto desde los atributos data del botón
+    const nombre = this.getAttribute('data-nombre');
+    const precio = parseFloat(this.getAttribute('data-precio'));
+    const imagen = this.getAttribute('data-imagen');
+    const cantidad = parseInt(document.getElementById('cantidad').value);
+
+    // Añadir al carrito en localStorage
+    let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+    const existente = carrito.find((item) => item.nombre === nombre);
+
+    if (existente) {
+      existente.cantidad += cantidad;
+    } else {
+      carrito.push({
+        nombre: nombre,
+        precio: precio,
+        cantidad: cantidad,
+        imagen: imagen,
+      });
+    }
+
+    localStorage.setItem('carrito', JSON.stringify(carrito));
 
     // Cambia el texto del botón para mostrar feedback
     this.innerHTML = '<i class="fas fa-check me-2"></i>¡Añadido!';
@@ -86,5 +105,13 @@ if (addBtn) {
     setTimeout(() => {
       this.innerHTML = '<i class="fas fa-shopping-cart me-2"></i>Añadir al carrito';
     }, 2000);
+
+    // Mostrar el sidebar del carrito si existe en la página
+    const cartSidebar = document.getElementById('cartSidebar');
+    const sidebarOverlay = document.getElementById('sidebarOverlay');
+    if (cartSidebar && sidebarOverlay) {
+      cartSidebar.classList.add('active');
+      sidebarOverlay.classList.add('active');
+    }
   });
 }

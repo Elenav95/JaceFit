@@ -1,5 +1,9 @@
 <?php
+ini_set('session.cookie_secure', 1);
+ini_set('session.cookie_httponly', 1);
+ini_set('session.cookie_samesite', 'Lax');
 session_start();
+
 header('Content-Type: application/json');
 
 if (!isset($_SESSION["id"])) {
@@ -9,7 +13,12 @@ if (!isset($_SESSION["id"])) {
 
 include("conexion.php");
 
-$stmt = $conexion->prepare("SELECT nombre, apellidos, email, telefono, direccion FROM usuarios WHERE id = ?");
+$stmt = $conexion->prepare("
+    SELECT nombre, apellidos, email, telefono, 
+           direccion, codigo_postal, ciudad, provincia 
+    FROM usuarios 
+    WHERE id = ?
+");
 $stmt->execute([$_SESSION["id"]]);
 $usuario = $stmt->fetch();
 
