@@ -28,7 +28,7 @@ function validarEmail() {
 }
 
 function validarTelefono() {
-  const telefono = telefonoInput.value.trim();
+  const telefono = telefonoInput.value.trim().replace(/\s/g, '');
   return telefono !== '' && /^\d{9}$/.test(telefono);
 }
 

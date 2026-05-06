@@ -3,8 +3,7 @@
 include("conexion.php");
 
 
-
-// Comprobamos que el formulario fue enviado por POST
+// comprobar que el formulario fue enviado por POST
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     if (!empty($_POST["nombre"]) && !empty($_POST["correo"]) && !empty($_POST["password"])) {
@@ -12,11 +11,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $nombre    = trim($_POST["nombre"]);
         $apellidos = trim($_POST["apellidos"]);
         $correo    = trim($_POST["correo"]);
-        $telefono  = trim($_POST["telefono"] ?? "");
+        $telefono  = preg_replace('/\s+/', '', trim($_POST["telefono"] ?? "")); //elimina espacios
         $password  = $_POST["password"];
         $password2 = $_POST["confirmPassword"] ?? "";
-
-
 
 
         // validaciones
@@ -30,7 +27,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             exit();
         }
 
-        if (strlen($password) < 6) {
+        if (
+            strlen($password) < 8 ||
+            !preg_match('/[A-Z]/', $password) ||
+            !preg_match('/[a-z]/', $password) ||
+            !preg_match('/[^a-zA-Z0-9]/', $password)
+        ) {
             header("location: ../signup.html?error=short");
             exit();
         }
@@ -62,7 +64,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         ]);
 
         if ($resultado) {
-            header("location: ../login.html?registro=ok");
+            // se pasa  el email como parámetro en la URL, para que aparezca en el campo login tras registro
+            $emailEncoded = urlencode($correo);
+            header("location: ../login.html?registro=ok&email=$emailEncoded");
             exit();
         } else {
             header("location: ../signup.html?error=bd");
@@ -73,4 +77,3 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         exit();
     }
 }
-?>

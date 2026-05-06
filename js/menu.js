@@ -81,26 +81,35 @@ function initMenuEvents() {
 
 //  Resalta la página actual en el menú
 function highlightCurrentPage() {
-  // Obtener la ruta actual
   const ruta = window.location.pathname;
   const pagina = ruta.split('/').pop() || 'index.html';
 
   console.log('Página actual:', pagina);
 
-  // Objeto de mapeo de páginas a IDs de menú
+  // Mapa de páginas a IDs de elementos del menú
   const pageMap = {
-    'index.html': ['inicio', 'inicio-mobile'],
-    'blog.html': ['blog', 'blog-mobile'],
+    'index.html': 'inicio',
+    'tienda.php': 'tienda',
+    'producto.php': 'tienda',
+    'clases.html': 'clases',
+    'suscripcion.html': 'suscription',
+    'blog.html': 'blog',
+    'articulo.html': 'blog',
   };
 
+  // Remover clase 'cambio' de todos los enlaces del menú principal
+  const menuItems = document.querySelectorAll('.custom-nav-menu .nav-link');
+  menuItems.forEach(item => {
+    item.classList.remove('cambio');
+  });
+
   // Aplicar clase 'cambio' al elemento correspondiente
-  if (pageMap[pagina]) {
-    pageMap[pagina].forEach((id) => {
-      const elemento = document.getElementById(id);
-      if (elemento) {
-        elemento.classList.add('cambio');
-      }
-    });
+  const targetId = pageMap[pagina];
+  if (targetId) {
+    const elemento = document.getElementById(targetId);
+    if (elemento) {
+      elemento.classList.add('cambio');
+    }
   }
 }
 
