@@ -10,6 +10,7 @@ $_SESSION = [];
 // Destruimos la sesión del servidor
 session_destroy();
 
-// Redirigimos al login (está en la raíz, no en /php/)
+// Redirigimos al login
 header("location: ../login.html");
 exit();
+?>

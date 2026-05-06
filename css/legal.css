@@ -1,0 +1,84 @@
+.legal-section {
+  background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%);
+}
+
+.legal-card {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.legal-card h1.titulo-jacefit {
+  text-align: left;
+}
+
+.legal-card h2 {
+  color: #3a7bd5;
+  font-weight: 600;
+}
+
+.legal-card ul {
+  padding-left: 1.5rem;
+}
+
+.legal-card ul li {
+  margin-bottom: 0.5rem;
+  line-height: 1.6;
+}
+
+.legal-card p {
+  line-height: 1.8;
+  color: #555;
+}
+
+.legal-card a {
+  color: #3a7bd5;
+}
+
+.legal-card a:hover {
+  color: #00d2ff;
+}
+
+/* Contact Section */
+.contact-info {
+  border: 1px solid #e9ecef;
+}
+
+.contact-info h2 {
+  color: #333;
+  margin-bottom: 0.75rem;
+}
+
+.contact-info p {
+  color: #555;
+}
+
+.contact-info a {
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.contact-info a:hover {
+  color: #00d2ff;
+}
+
+.legal-card form .form-control {
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  padding: 10px 15px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.legal-card form .form-control:focus {
+  border-color: #3a7bd5;
+  box-shadow: 0 0 0 0.2rem rgba(58, 123, 213, 0.25);
+}
+
+.legal-card form textarea.form-control {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.legal-card form .form-label {
+  font-weight: 500;
+  color: #333;
+}

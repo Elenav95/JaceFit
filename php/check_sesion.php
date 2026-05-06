@@ -11,3 +11,4 @@ if (isset($_SESSION["id"])) {
 } else {
     echo json_encode(["logueado" => false]); // para probar en local cambiar a true
 }
+?>

@@ -33,3 +33,4 @@ try {
     // Si la conexión falla (contraseña incorrecta, BD no existe, servidor caído...)
     die("Error crítico de conexión: " . $e->getMessage());
 }
+?>

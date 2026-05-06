@@ -30,3 +30,4 @@ if ($usuario) {
 } else {
     echo json_encode(["success" => false]);
 }
+?>

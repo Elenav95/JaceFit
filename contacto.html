@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JACEFIT - Contacto</title>
+    <link rel="icon" type="image/x-icon" href="imagenes/favicon.png" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link href="css-boost/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="css/menu.css" />
+    <link rel="stylesheet" href="css/footer.css" />
+    <link rel="stylesheet" href="css/legal.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <script defer src="js-boost/bootstrap.bundle.min.js"></script>
+    <script defer src="js/menu.js"></script>
+    <script defer src="js/footer.js"></script>
+  </head>
+
+  <body>
+    <!--Inicio del Banner-->
+    <div class="bg-primary-subtle text-center">
+      <p class="font-monospace">ENVÍOS DESDE 45€ | ELIGE TU PLAN DE SUSCRIPCIÓN</p>
+    </div>
+    <!--Fin del Banner-->
+
+    <!--Inicio menu-->
+    <nav id="menu"></nav>
+    <!--Fin Menu-->
+
+    <!-- Contacto Section -->
+    <section class="legal-section py-5">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-10 col-md-12">
+            <div class="legal-card bg-white p-5 rounded shadow-sm">
+              <h1 class="titulo-jacefit mb-4">Contacto</h1>
+              <div id="mensaje-alerta" class="alert mb-4" style="display: none;" role="alert"></div>
+              <p class="text-muted mb-4">¿Tienes alguna pregunta? Estamos aquí para ayudarte.</p>
+
+              <div class="row mb-5">
+                <div class="col-md-6 mb-4">
+                  <div class="contact-info p-4 rounded bg-light">
+                    <h2 class="h5 mb-3"><i class="fa-solid fa-location-dot me-2"></i> Dirección</h2>
+                    <p class="mb-3">Calle Santa Lucia 31<br />45370 Santa Cruz</p>
+
+                    <h2 class="h5 mb-3"><i class="fa-solid fa-envelope me-2"></i> Email</h2>
+                    <p class="mb-3"><a href="mailto:info@jacefit.com">info@jacefit.com</a></p>
+
+                    <h2 class="h5 mb-3"><i class="fa-solid fa-phone me-2"></i> Teléfono</h2>
+                    <p class="mb-3"><a href="tel:+34643454784">(+34) 643454784</a></p>
+
+                    <h2 class="h5 mb-3"><i class="fa-solid fa-clock me-2"></i> Horario</h2>
+                    <p class="mb-0">
+                      Lunes a Viernes: 9:00 - 22:00<br />
+                      Sábados y Domingos: 8:00 - 21:00
+                    </p>
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <form method="post" action="./php/contacto.php">
+                    <div class="mb-3">
+                      <label for="nombre" class="form-label">Nombre completo</label>
+                      <input type="text" class="form-control" id="nombre" name="nombre" placeholder="Tu nombre" required />
+                    </div>
+
+                    <div class="mb-3">
+                      <label for="email" class="form-label">Email</label>
+                      <input type="email" class="form-control" id="email" name="email" placeholder="tu@email.com" required />
+                    </div>
+
+                    <div class="mb-3">
+                      <label for="asunto" class="form-label">Asunto</label>
+                      <input type="text" class="form-control" id="asunto" name="asunto" placeholder="Asunto de tu mensaje" required />
+                    </div>
+
+                    <div class="mb-3">
+                      <label for="mensaje" class="form-label">Mensaje</label>
+                      <textarea class="form-control" id="mensaje" name="mensaje" rows="5" placeholder="Escribe tu mensaje aquí..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-morado btn-login w-100">Enviar mensaje</button>
+                  </form>
+                </div>
+              </div>
+
+              <hr />
+
+              <div class="text-center">
+                <h2 class="h4 mb-3">Síguenos en redes sociales</h2>
+                <div class="d-flex justify-content-center gap-4">
+                  <a href="https://www.facebook.com/" target="_blank" class="text-secondary fs-4">
+                    <i class="fab fa-facebook-f"></i>
+                  </a>
+                  <a href="https://x.com/" target="_blank" class="text-secondary fs-4">
+                    <i class="fab fa-x"></i>
+                  </a>
+                  <a href="https://www.instagram.com/" target="_blank" class="text-secondary fs-4">
+                    <i class="fab fa-instagram"></i>
+                  </a>
+                  <a href="https://www.linkedin.com/" target="_blank" class="text-secondary fs-4">
+                    <i class="fab fa-linkedin-in"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!--Inicio footer-->
+    <footer id="footer"></footer>
+    <!--Fin footer-->
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        const params = new URLSearchParams(window.location.search);
+        const alerta = document.getElementById('mensaje-alerta');
+
+        if (params.get('enviado') === 'ok') {
+          alerta.className = 'alert alert-success mb-4';
+          alerta.textContent = 'Tu mensaje ha sido enviado correctamente. Te responderemos lo antes posible.';
+          alerta.style.display = 'block';
+          window.history.replaceState({}, document.title, 'contacto.html');
+        } else if (params.get('error') === 'campos') {
+          alerta.className = 'alert alert-danger mb-4';
+          alerta.textContent = 'Todos los campos son obligatorios.';
+          alerta.style.display = 'block';
+        } else if (params.get('error') === 'email') {
+          alerta.className = 'alert alert-danger mb-4';
+          alerta.textContent = 'El email no tiene un formato válido.';
+          alerta.style.display = 'block';
+        }
+      });
+    </script>
+  </body>
+</html>
