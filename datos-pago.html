@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JACEFIT - Datos de Pago</title>
+    <link rel="icon" type="image/x-icon" href="imagenes/favicon.png" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link href="css-boost/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="css/menu.css" />
+    <link rel="stylesheet" href="css/footer.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="css/datos-pago.css" />
+
+    <script defer src="js-boost/bootstrap.bundle.min.js"></script>
+    <script defer src="js/menu.js"></script>
+    <script defer src="js/footer.js"></script>
+    <script defer src="js/datos-pago.js"></script>
+  </head>
+
+  <body>
+    <nav id="menu"></nav>
+
+    <div class="container pago-container">
+      <h2 class="pago-title mb-1">
+        <i class="fas fa-credit-card me-2"></i>Datos de envío y pago
+      </h2>
+      <p class="pago-subtext">Completa tus datos para finalizar la compra</p>
+
+      <div class="row g-4">
+        <!-- Columna izquierda: formularios -->
+        <div class="col-lg-8">
+          <!-- DIRECCIÓN DE ENVÍO -->
+          <div class="card card-pago p-4 mb-4">
+            <h4><i class="fas fa-map-marker-alt me-2" style="color: var(--azul-jacefit)"></i>Dirección de envío</h4>
+            <form id="shipping-form" novalidate>
+              <div class="row g-3">
+                <div class="col-12">
+                  <label for="direccion" class="form-label">Dirección <span class="text-danger">*</span></label>
+                  <input type="text" class="form-control" id="direccion" placeholder="Calle y número" required />
+                  <div class="invalid-feedback">Introduce tu dirección</div>
+                </div>
+                <div class="col-md-4">
+                  <label for="cp" class="form-label">Código Postal <span class="text-danger">*</span></label>
+                  <input type="text" class="form-control" id="cp" placeholder="12345" required />
+                  <div class="invalid-feedback">Introduce el código postal</div>
+                </div>
+                <div class="col-md-4">
+                  <label for="ciudad" class="form-label">Ciudad <span class="text-danger">*</span></label>
+                  <input type="text" class="form-control" id="ciudad" placeholder="Tu ciudad" required />
+                  <div class="invalid-feedback">Introduce la ciudad</div>
+                </div>
+                <div class="col-md-4">
+                  <label for="provincia" class="form-label">Provincia <span class="text-danger">*</span></label>
+                  <input type="text" class="form-control" id="provincia" placeholder="Tu provincia" required />
+                  <div class="invalid-feedback">Introduce la provincia</div>
+                </div>
+                <div class="col-12">
+                  <label for="telefono" class="form-label">Teléfono <span class="text-danger">*</span></label>
+                  <input type="tel" class="form-control" id="telefono" placeholder="612 345 678" required />
+                  <div class="invalid-feedback">Introduce tu teléfono</div>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <!-- MÉTODO DE PAGO -->
+          <div class="card card-pago p-4">
+            <h4><i class="fas fa-lock me-2" style="color: var(--azul-jacefit)"></i>Método de pago</h4>
+            <p class="mb-3">¿Cómo quieres pagar?</p>
+
+            <div class="metodo-pago">
+              <!-- Tarjeta bancaria -->
+              <div class="form-check" id="check-tarjeta">
+                <input class="form-check-input" type="radio" name="payment" id="radio-tarjeta" value="tarjeta" checked />
+                <label class="form-check-label" for="radio-tarjeta">
+                  <i class="fas fa-credit-card me-2"></i>Tarjeta bancaria
+                </label>
+              </div>
+
+              <div id="tarjeta-fields">
+                <div class="row g-3">
+                  <div class="col-12">
+                    <label for="card-number" class="form-label">Número de tarjeta</label>
+                    <input type="text" class="form-control" id="card-number" placeholder="1234 5678 9012 3456" maxlength="19" />
+                  </div>
+                  <div class="col-md-4">
+                    <label for="card-month" class="form-label">Mes</label>
+                    <input type="text" class="form-control" id="card-month" placeholder="MM" maxlength="2" />
+                  </div>
+                  <div class="col-md-4">
+                    <label for="card-year" class="form-label">Año</label>
+                    <input type="text" class="form-control" id="card-year" placeholder="AA" maxlength="2" />
+                  </div>
+                  <div class="col-md-4">
+                    <label for="card-cvv" class="form-label">CVV</label>
+                    <input type="text" class="form-control" id="card-cvv" placeholder="123" maxlength="3" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Reembolso -->
+              <div class="form-check" id="check-reembolso">
+                <input class="form-check-input" type="radio" name="payment" id="radio-reembolso" value="reembolso" />
+                <label class="form-check-label" for="radio-reembolso">
+                  <i class="fas fa-money-bill-wave me-2"></i>Reembolso
+                </label>
+              </div>
+
+              <div id="reembolso-msg" class="d-none">
+                <div class="alert alert-info mb-0 mt-2">
+                  <i class="fas fa-info-circle me-2"></i>
+                  Efectivo sin cambio. Pagarás en efectivo cuando recibas el pedido.
+                </div>
+              </div>
+            </div>
+
+            <!-- Botón Realizar pago -->
+            <button id="btn-pagar" class="btn btn-azul w-100 py-3 mt-3">
+              <span id="btn-pagar-text">REALIZAR PAGO</span>
+              <span id="btn-pagar-loader" class="spinner-border spinner-border-sm d-none"></span>
+            </button>
+
+            <div id="pago-success" class="alert alert-success d-none mt-3 text-center">
+              <i class="fas fa-check-circle me-2"></i>¡Pago realizado con éxito! Gracias por tu compra.
+              <hr />
+              <a href="index.html" class="btn btn-outline-success btn-sm mt-2">Volver al inicio</a>
+            </div>
+            <div id="pago-error" class="alert alert-danger d-none mt-3 text-center">
+              <i class="fas fa-exclamation-circle me-2"></i>Revisa los campos obligatorios.
+            </div>
+
+            <p class="text-center text-muted small mt-3 mb-0">
+              <i class="fas fa-lock me-1"></i>Pago seguro garantizado
+            </p>
+          </div>
+        </div>
+
+        <!-- Columna derecha: resumen del carrito -->
+        <div class="col-lg-4">
+          <div class="resumen-compra p-4">
+            <h5 class="fw-bold mb-3" style="color: #08328d">
+              <i class="fas fa-shopping-bag me-2"></i>Resumen
+            </h5>
+            <div id="resumen-items">
+              <p class="text-muted text-center my-4">
+                <i class="fas fa-spinner fa-spin me-2"></i>Cargando...
+              </p>
+            </div>
+            <hr />
+            <div class="d-flex justify-content-between mb-2">
+              <span>Subtotal</span>
+              <span id="resumen-subtotal" class="fw-bold">0.00€</span>
+            </div>
+            <div class="d-flex justify-content-between mb-2">
+              <span>Envío</span>
+              <span class="text-success fw-bold">GRATIS</span>
+            </div>
+            <hr />
+            <div class="d-flex justify-content-between mb-0">
+              <span class="fw-bold fs-5">Total</span>
+              <span id="resumen-total" class="fw-bold fs-5" style="color: var(--azul-jacefit)">0.00€</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer id="footer"></footer>
+  </body>
+</html>

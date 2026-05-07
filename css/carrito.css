@@ -1,0 +1,71 @@
+:root {
+  --azul-jacefit: #007bff;
+}
+body {
+  background-color: #f8f9fa;
+  font-family: 'Segoe UI', sans-serif;
+}
+.carrito-container {
+  padding: 50px 0;
+  min-height: 70vh;
+}
+.card-carrito {
+  background: white;
+  border-radius: 15px;
+  border: none;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+.producto-img {
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.btn-azul {
+  background-color: var(--azul-jacefit);
+  color: white;
+  font-weight: bold;
+  border: none;
+}
+.btn-azul:hover {
+  background-color: #0056b3;
+  color: white;
+}
+.resumen-pedido {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  position: sticky;
+  top: 20px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+.cantidad-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #ddd;
+  border-radius: 20px;
+  padding: 2px 10px;
+  width: fit-content;
+}
+.btn-qty {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  padding: 0 5px;
+  color: var(--azul-jacefit);
+}
+.remove-item {
+  color: #dc3545;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.remove-item:hover {
+  transform: scale(1.2);
+}
+.empty-cart-msg {
+  display: none;
+  text-align: center;
+  padding: 60px;
+}

@@ -1,7 +1,7 @@
 loadFooter();
 
 /**
- * Carga el footerdinámicamente desde el archivo HTML
+ * carga el footerdinámicamente desde el archivo HTML
  */
 function loadFooter() {
   fetch('componentes/footer.html')
@@ -12,7 +12,7 @@ function loadFooter() {
       return response.text();
     })
     .then((html) => {
-      // Insertar el HTML del footer
+      // inserta el HTML del footer
       const footerContainer = document.getElementById('footer');
       footerContainer.innerHTML = html;
     })
