@@ -15,6 +15,8 @@
     <script defer src="js/suscripcion.js"></script>
     <script defer src="js/menu.js"></script>
     <script defer src="js/footer.js"></script>
+    <!-- para iconos animados -->
+    <script src="https://unpkg.com/@dotlottie/player-component@latest/dist/dotlottie-player.mjs" type="module"></script>
   </head>
 
   <body>
@@ -36,7 +38,7 @@
 
           <div class="capa-texto">
             <h1 class="tituloCabe">Jacefit</h1>
-            <a href="suscripcion.html" class="button">¡Empieza hoy!</a>
+            <a href="clases.html" class="button">¡Reservar clase!</a>
           </div>
         </div>
       </header>
@@ -53,13 +55,15 @@
                   <img src="imagenes/instalaciones.jpg" alt="foto de nuestras instalaciones" />
                 </div>
                 <div id="sobreNosotros" class="col-md-6">
-                  <h1 class="titulo-jacefit">Sobre JaceFit</h1>
+                  <h1 class="titulo-jacefit">Tu entrenamiento, sin complicaciones</h1>
                   <p class="mt-3">
-                    Tu entrenamiento, sin complicaciones: En JAceFit, creemos en un entrenamiento sin barreras. Por eso,
-                    hemos creado una plataforma integral donde puedes controlar todo tu mundo fitness: desde planes
-                    personalizados hasta consejos de expertos en nuestro blog. Entrena inteligente, vive mejor.
+                    En <strong>JaceFit</strong> no solo te ofrecemos una plataforma, sino un compañero de viaje. Hemos
+                    derribado las barreras del entrenamiento convencional para ofrecerte un acceso total: desde consejos
+                    nutricionales y técnicos en nuestro blog, hasta la atención personalizada de nuestras clases
+                    particulares. Ya sea que busques material de élite en nuestra tienda o un plan de suscripción que se
+                    adapte a tu horario, estamos aquí para asegurar que cada gota de sudor cuente.
+                    <strong> Entrena con propósito, vive sin límites.</strong>
                   </p>
-                  <a href="#" class="btn btn-primary mt-4">Más sobre nosotros</a>
                 </div>
               </div>
             </div>
@@ -68,86 +72,135 @@
       </div>
     </section>
 
-    <!-- SUSCRIPCIÓN -->
-    <section>
-      <div class="tituloPlanes">
-        <h2>¡Elige la cuota que más se adapte a ti!</h2>
-        <p>
-          Cualquiera de ellas te dara acceso a todo el contenido de la plataforma, lo único que cambia es el tipo de
-          pago:<strong>Mensual,Trimestral,Anual</strong>
-        </p>
+    <!-- Por qué elegir jacefit -->
+    <section class="py-5">
+      <div class="container">
+        <div class="text-center mb-5">
+          <h2 class="titulo-jacefit">Por qué elegir JaceFit</h2>
+        </div>
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+          <div class="col">
+            <div class="card feature-card h-100 text-center p-4">
+              <dotlottie-player
+                src="iconos/reloj.json"
+                mode="normal"
+                class="feature-icon"
+                autoplay
+                loop
+              ></dotlottie-player>
+              <h4 class="fw-bold mt-3">Ahorra tiempo, gana resultados</h4>
+              <p class="text-muted mt-2">
+                Gestiona tus entrenamientos, reservas y compras en minutos. Más tiempo entrenando, menos tiempo
+                organizándote.
+              </p>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card feature-card h-100 text-center p-4">
+              <dotlottie-player
+                src="iconos/mano.json"
+                mode="normal"
+                class="feature-icon"
+                autoplay
+                loop
+              ></dotlottie-player>
+              <h4 class="fw-bold mt-3">Entrenadores que te entienden</h4>
+              <p class="text-muted mt-2">
+                No somos máquinas de repetir ejercicios. Nuestros entrenadores certificados escuchan tus metas y diseñan
+                el camino para que las alcances.
+              </p>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card feature-card h-100 text-center p-4">
+              <dotlottie-player
+                src="iconos/diana.json"
+                mode="normal"
+                class="feature-icon"
+                autoplay
+                loop
+              ></dotlottie-player>
+              <h4 class="fw-bold mt-3">Seguimiento que te motiva</h4>
+              <p class="text-muted mt-2">
+                Ve tu progreso en tiempo real. Cada pequeña victoria cuenta, y aquí las celebramos todas juntos.
+              </p>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card feature-card h-100 text-center p-4">
+              <dotlottie-player
+                src="iconos/compra.json"
+                mode="normal"
+                class="feature-icon"
+                autoplay
+                loop
+              ></dotlottie-player>
+              <h4 class="fw-bold mt-3">Compra con confianza</h4>
+              <p class="text-muted mt-2">
+                Seleccionamos cada suplemento y material pensando en tu rendimiento. Sin rellenos, solo lo que realmente
+                funciona.
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
+    </section>
 
-      <div class="container py-5">
-        <div class="row row-cols-1 row-cols-md-3 g-4">
-          <!--  Plan mensual -->
+    <!-- Productos más vendidos -->
+    <section class="py-5">
+      <div class="container mb-5">
+        <div class="text-center mb-5">
+          <h2 class="titulo-jacefit">Productos más vendidos</h2>
+          <p class="text-muted fs-5">Lleva tu rendimiento al siguiente nivel</p>
+        </div>
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
           <div class="col">
-            <div class="card pricing-card h-100">
-              <div class="card-header pricing-header basic-header p-4">
-                <h3 class="card-title text-center mb-0">Mensual</h3>
-              </div>
-              <div class="card-body p-4">
-                <h2 class="card-title text-center mb-4">39€<small class="text-muted"></small></h2>
-                <ul class="feature-list text-center mb-4">
-                  <li>Uso de vestuarios y duchas.</li>
-                  <li>Sin permanencia: Cancela cuando quieras.</li>
-                  <li>Rutina de Inicio: Guía básica para tu primer día.</li>
-                  <li>Evaluación física inicial gratuita.</li>
-                  <li>Acceso exclusivo a nuestra comunidad</li>
-                </ul>
-                <div class="text-center">
-                  <button class="btn btn-info btn-custom btn-suscripcion" data-plan="Mensual" data-precio="39">
-                    ¡Me apunto!
-                  </button>
+            <a href="producto.php?id=6" class="product-mini-link">
+              <div class="card product-mini-card h-100">
+                <span class="product-badge bestseller">Más vendido</span>
+                <img src="imagenes/multivitaminico.webp" alt="Multivitamínico Sport" />
+                <div class="product-mini-content">
+                  <h5>Multivitamínico Sport</h5>
+                  <p class="product-mini-price">24,99€</p>
                 </div>
               </div>
-            </div>
+            </a>
           </div>
-
-          <!-- plan trimestral -->
           <div class="col">
-            <div class="card pricing-card h-100">
-              <div class="card-header pricing-header pro-header p-4">
-                <h3 class="card-title text-center mb-0">Trimestral</h3>
-              </div>
-              <div class="card-body p-4">
-                <h2 class="card-title text-center mb-4">99€<small class="text-muted"></small></h2>
-                <ul class="feature-list text-center mb-4">
-                  <li>Todo lo del Plan Mensual.</li>
-                  <li>Acceso a 3 clases grupales por semana (Yoga, HIIT, Boxeo).</li>
-                  <li>1 sesión de asesoría nutricional básica al mes.</li>
-                  <li>Descuento del 10% en suplementación en nuestra tienda.</li>
-                </ul>
-                <div class="text-center">
-                  <button class="btn btn-primary btn-custom btn-suscripcion" data-plan="Trimestral" data-precio="99">
-                    ¡Me apunto!
-                  </button>
+            <a href="producto.php?id=1" class="product-mini-link">
+              <div class="card product-mini-card h-100">
+                <span class="product-badge bestseller">Más vendido</span>
+                <img src="imagenes/proteinawhey.webp" alt="Proteína Whey Isolate" />
+                <div class="product-mini-content">
+                  <h5>Proteína Whey Isolate</h5>
+                  <p class="product-mini-price">39,99€</p>
                 </div>
               </div>
-            </div>
+            </a>
           </div>
-
-          <!-- plan anual -->
           <div class="col">
-            <div class="card pricing-card h-100">
-              <div class="card-header pricing-header enterprise-header p-4">
-                <h3 class="card-title text-center mb-0">Anual</h3>
-              </div>
-              <div class="card-body p-4">
-                <h2 class="card-title text-center mb-4">400€<small class="text-muted"></small></h2>
-                <ul class="feature-list text-center mb-4">
-                  <li>Acceso Total 24/7 (o en horario extendido).</li>
-                  <li>Clases particulares personalizadas (2 sesiones al mes incluidas).</li>
-                  <li>Acceso ilimitado a Zona de Recuperación (Sauna/Masaje).</li>
-                  <li>Plan de entrenamiento a medida actualizado mensualmente.</li>
-                </ul>
-                <div class="text-center">
-                  <button class="btn btn-success btn-custom btn-suscripcion" data-plan="Anual" data-precio="400">
-                    ¡Me apunto!
-                  </button>
+            <a href="producto.php?id=8" class="product-mini-link">
+              <div class="card product-mini-card h-100">
+                <span class="product-badge nuevo">Nuevo</span>
+                <img src="imagenes/mancuernas.webp" alt="Mancuernas Ajustables" />
+                <div class="product-mini-content">
+                  <h5>Mancuernas Ajustables</h5>
+                  <p class="product-mini-price">59,99€</p>
                 </div>
               </div>
-            </div>
+            </a>
+          </div>
+          <div class="col">
+            <a href="producto.php?id=7" class="product-mini-link">
+              <div class="card product-mini-card h-100">
+                <span class="product-badge nuevo">Nuevo</span>
+                <img src="imagenes/esterilla.webp" alt="Esterilla Yoga Pro" />
+                <div class="product-mini-content">
+                  <h5>Esterilla Yoga Pro</h5>
+                  <p class="product-mini-price">29,99€</p>
+                </div>
+              </div>
+            </a>
           </div>
         </div>
       </div>

@@ -1,6 +1,20 @@
 // Cargar el menú al iniciar
 loadMenu();
 
+// Actualiza el badge del carrito con la cantidad total de productos
+function actualizarBadgeCarrito() {
+  const badge = document.getElementById('cart-badge');
+  if (!badge) return;
+  const carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+  const total = carrito.reduce((sum, item) => sum + item.cantidad, 0);
+  if (total > 0) {
+    badge.textContent = total > 99 ? '99+' : total;
+    badge.classList.add('show');
+  } else {
+    badge.classList.remove('show');
+  }
+}
+
 //  Verifica sesión PHP y redirige según corresponda
 function checkToken() {
   fetch('/php/check_sesion.php', {
@@ -47,6 +61,7 @@ function loadMenu() {
       initMenuEvents();
       highlightCurrentPage();
       actualizarIconoUsuario();
+      actualizarBadgeCarrito();
     })
     .catch((error) => {
       console.error('Error al cargar el menú:', error);

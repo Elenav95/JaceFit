@@ -20,6 +20,7 @@ btns.forEach((btn) => {
     }
 
     localStorage.setItem('carrito', JSON.stringify(carrito));
+    actualizarBadgeCarrito();
 
     document.getElementById('toast-message').textContent = `¡Suscripción ${plan} añadida al carrito!`;
     const toast = new bootstrap.Toast(document.getElementById('liveToast'));

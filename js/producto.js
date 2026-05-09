@@ -97,6 +97,7 @@ if (addBtn) {
     }
 
     localStorage.setItem('carrito', JSON.stringify(carrito));
+    actualizarBadgeCarrito();
 
     // Cambia el texto del botón para mostrar feedback
     this.innerHTML = '<i class="fas fa-check me-2"></i>¡Añadido!';

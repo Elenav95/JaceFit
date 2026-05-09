@@ -79,7 +79,7 @@ function updateTotals() {
 // guarda el estado actual del carrito en localStorage
 // Lee las filas del documento y construye el array actualizado
 
-function saveCartToStorage() {
+function guardarCarritoEnStorage() {
   const items = [];
 
   document.querySelectorAll('.cart-item').forEach((row) => {
@@ -117,8 +117,9 @@ cartBody.addEventListener('click', (evento) => {
     row.remove();
   }
 
-  // se guarda y recalcu tras cualquier cambio
-  saveCartToStorage();
+  // se guarda y recalcula tras cualquier cambio
+  guardarCarritoEnStorage();
+  actualizarBadgeCarrito();
   updateTotals();
 });
 

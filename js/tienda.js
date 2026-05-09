@@ -25,6 +25,7 @@ function openCartMenu(event) {
   }
 
   localStorage.setItem('carrito', JSON.stringify(carrito));
+  actualizarBadgeCarrito();
 
   // Mostrar el sidebar del carrito
   document.getElementById('cartSidebar').classList.add('active');

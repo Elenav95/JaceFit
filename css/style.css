@@ -172,7 +172,7 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 2rem;
+  padding: 1rem;
 }
 
 .titulo-jacefit {
@@ -203,6 +203,8 @@ body {
   margin-bottom: 25px;
   position: relative;
   display: inline-block;
+  line-height: 1.3;
+  padding-bottom: 5px;
 }
 
 .contenedor-planes p {
@@ -327,4 +329,94 @@ body a {
   .nav-item.dropdown:hover .dropdown-menu {
     display: block;
   }
+}
+
+/* Tarjetas de Por qué elegir JaceFit */
+.feature-card {
+  border: 2px solid rgba(0, 210, 255, 0.3);
+  border-radius: 15px;
+  background: white;
+  box-shadow: 0 10px 30px rgba(0, 210, 255, 0.35);
+  transition: all 0.3s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 40px rgba(0, 210, 255, 0.5);
+}
+
+.feature-icon {
+  width: 100px;
+  height: 100px;
+  margin: 0 auto;
+}
+
+/* Tarjetas de Productos más vendidos */
+.product-mini-card {
+  border: 2px solid #8bb8d9;
+  border-radius: 15px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  background: white;
+  position: relative;
+}
+
+.product-mini-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 210, 255, 0.35);
+}
+
+.product-mini-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.product-mini-content {
+  padding: 1rem 1.25rem;
+}
+
+.product-mini-content h5 {
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.product-mini-price {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #3a7bd5;
+  margin: 0;
+}
+
+.product-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 5;
+  padding: 4px 12px;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: white;
+}
+
+.product-badge.bestseller {
+  background: linear-gradient(45deg, #ff512f, #dd2476);
+}
+
+.product-badge.nuevo {
+  background: linear-gradient(45deg, #1d976c, #93f9b9);
+}
+
+.product-mini-link {
+  text-decoration: none;
+  display: block;
+  height: 100%;
+}
+
+.product-mini-link:hover {
+  text-decoration: none;
 }
