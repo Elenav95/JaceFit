@@ -1,3 +1,33 @@
+function toggleFavorito(event, productoId) {
+  event.preventDefault();
+  event.stopPropagation();
+
+  const heart = event.currentTarget.querySelector('i');
+
+  fetch('php/toggle-favorito.php', {
+    method: 'POST',
+    credentials: 'include',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ producto_id: productoId }),
+  })
+    .then(res => res.json())
+    .then(data => {
+      if (data.success) {
+        if (data.favorito) {
+          heart.className = 'fas fa-heart';
+          heart.style.color = '#e74c3c';
+        } else {
+          heart.className = 'far fa-heart';
+          heart.style.color = '';
+        }
+      } else if (data.error === 'no_sesion') {
+        const modal = new bootstrap.Modal(document.getElementById('modal-no-sesion'));
+        modal.show();
+      }
+    })
+    .catch(err => console.error('Error:', err));
+}
+
 function openCartMenu(event) {
   // Evitamos que nos lleve a la página del producto al hacer clic en añadir
   event.preventDefault();

@@ -1,5 +1,14 @@
 <?php
+session_start();
 include("php/conexion.php");
+
+$logueado = isset($_SESSION["id"]);
+$favoritos_ids = [];
+if ($logueado) {
+  $stmt = $conexion->prepare("SELECT producto_id FROM favoritos WHERE usuario_id = ?");
+  $stmt->execute([$_SESSION["id"]]);
+  $favoritos_ids = $stmt->fetchAll(PDO::FETCH_COLUMN);
+}
 
 $categoria = $_GET['categoria'] ?? null;
 
@@ -59,15 +68,15 @@ $productos = $stmt->fetchAll();
     </nav>
   </header>
 
-  <main class="tienda-main">
+  <main class="tienda-main mb-5">
     <div class="container">
       <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-5 justify-content-center">
         <?php foreach ($productos as $p): ?>
           <div class="col">
             <a href="producto.php?id=<?= $p['id'] ?>" class="product-card-link">
               <div class="product-card shadow-blue">
-                <div class="product-wishlist" onclick="event.preventDefault()">
-                  <i class="far fa-heart"></i>
+                <div class="product-wishlist" onclick="toggleFavorito(event, <?= $p['id'] ?>)">
+                  <i class="<?= in_array($p['id'], $favoritos_ids) ? 'fas' : 'far' ?> fa-heart" style="<?= in_array($p['id'], $favoritos_ids) ? 'color: #e74c3c;' : '' ?>"></i>
                 </div>
                 <div class="product-image">
                   <img src="<?= htmlspecialchars($p['imagen']) ?>" alt="<?= htmlspecialchars($p['nombre']) ?>" />
@@ -115,166 +124,29 @@ $productos = $stmt->fetchAll();
 
   <div id="sidebarOverlay" class="sidebar-overlay" onclick="closeCartMenu()"></div>
 
+  <div class="modal fade" id="modal-no-sesion" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header border-0">
+          <h5 class="modal-title fw-bold">
+            <i class="fas fa-exclamation-circle text-warning me-2"></i>Iniciar sesión
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body text-center py-3">
+          <p class="mb-0 fs-6">
+            Necesitas iniciar sesión o registrarte para añadir productos a favoritos.
+          </p>
+        </div>
+        <div class="modal-footer border-0 justify-content-center gap-3 pb-4">
+          <a href="login.html" class="btn btn-azul px-4">Iniciar Sesión</a>
+          <a href="signup.html" class="btn btn-outline-secondary px-4">Registrarse</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <footer id="footer"></footer>
 </body>
 
 </html>
-
-<!-- <!doctype html>
-<html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>JACEFIT - Tienda</title>
-    <link rel="icon" type="image/x-icon" href="imagenes/favicon.png" />
-    <link rel="stylesheet" href="css/style.css" />
-    <link href="css-boost/bootstrap.min.css" rel="stylesheet" />
-    <link rel="stylesheet" href="css/menu.css" />
-    <link rel="stylesheet" href="css/footer.css" />
-    <link rel="stylesheet" href="css/tienda.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-
-    <script defer src="js-boost/bootstrap.bundle.min.js"></script>
-    <script defer src="js/menu.js"></script>
-    <script defer src="js/footer.js"></script>
-    <script defer src="js/tienda.js"></script>
-
-
-  </head>
-
-  <body>
-    <div class="bg-primary-subtle text-center">
-      <p class="font-monospace">ENVÍOS DESDE 45€ | ELIGE TU PLAN DE SUSCRIPCIÓN</p>
-    </div>
-
-    <nav id="menu"></nav>
-
-    <header class="tienda-header">
-      <h1 class="tienda-titulo">Tienda</h1>
-      <nav class="filter-bar">
-        <a href="#" class="filter-btn filter-active">Suplementos</a>
-        <a href="#" class="filter-btn">Material</a>
-      </nav>
-    </header>
-
-    <main class="tienda-main">
-      <div class="container">
-        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-5 justify-content-center">
-          <div class="col">
-            <a href="producto.html" class="product-card-link">
-              <div class="product-card shadow-blue">
-                <div class="product-wishlist" onclick="event.preventDefault()">
-                  <i class="far fa-heart"></i>
-                </div>
-                <div class="product-image">
-                  <img src="imagenes/entrada1.webp" alt="Proteína Whey Isolate" />
-                </div>
-                <div class="product-content">
-                  <h3 class="product-name">Proteína Whey Isolate</h3>
-                  <p class="product-brand">Optimum Nutrition</p>
-                  <div class="product-footer">
-                    <span class="product-price">49,99€</span>
-                    <span class="btn btn-add-cart btn-azul" onclick="openCartMenu(event)">
-                      <i class="fas fa-shopping-cart me-2"></i>Añadir
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </a>
-          </div>
-
-          <div class="col">
-            <a href="producto.html" class="product-card-link">
-              <div class="product-card shadow-blue">
-                <div class="product-wishlist" onclick="event.preventDefault()">
-                  <i class="far fa-heart"></i>
-                </div>
-                <div class="product-image">
-                  <img src="imagenes/entrada2.webp" alt="Creatina Monohidrato" />
-                </div>
-                <div class="product-content">
-                  <h3 class="product-name">Creatina Monohidrato</h3>
-                  <p class="product-brand">MyProtein</p>
-                  <div class="product-footer">
-                    <span class="product-price">29,99€</span>
-                    <span class="btn btn-add-cart btn-azul" onclick="openCartMenu(event)">
-                      <i class="fas fa-shopping-cart me-2"></i>Añadir
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </a>
-          </div>
-
-          <div class="col">
-            <a href="producto.html" class="product-card-link">
-              <div class="product-card shadow-blue">
-                <div class="product-wishlist" onclick="event.preventDefault()">
-                  <i class="far fa-heart"></i>
-                </div>
-                <div class="product-image">
-                  <img src="imagenes/entrada3.webp" alt="BCAA Recovery" />
-                </div>
-                <div class="product-content">
-                  <h3 class="product-name">BCAA Recovery</h3>
-                  <p class="product-brand">Scivation</p>
-                  <div class="product-footer">
-                    <span class="product-price">34,99€</span>
-                    <span class="btn btn-add-cart btn-azul" onclick="openCartMenu(event)">
-                      <i class="fas fa-shopping-cart me-2"></i>Añadir
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </a>
-          </div>
-
-          <div class="col">
-            <a href="producto.html" class="product-card-link">
-              <div class="product-card shadow-blue">
-                <div class="product-wishlist" onclick="event.preventDefault()">
-                  <i class="far fa-heart"></i>
-                </div>
-                <div class="product-image">
-                  <img src="imagenes/entrada4.webp" alt="Pre-Entreno NitraVolt" />
-                </div>
-                <div class="product-content">
-                  <h3 class="product-name">Pre-Entreno NitraVolt</h3>
-                  <p class="product-brand">C4</p>
-                  <div class="product-footer">
-                    <span class="product-price">39,99€</span>
-                    <span class="btn btn-add-cart btn-azul" onclick="openCartMenu(event)">
-                      <i class="fas fa-shopping-cart me-2"></i>Añadir
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </a>
-          </div>
-        </div>
-      </div>
-    </main>
-
-    <div id="cartSidebar" class="cart-sidebar">
-      <div class="cart-header">
-        <h4>Tu Carrito</h4>
-        <button class="close-cart" onclick="closeCartMenu()">&times;</button>
-      </div>
-      <div class="cart-body">
-        <i class="fas fa-check-circle"></i>
-        <h5>¡Producto añadido!</h5>
-        <p>Has añadido un artículo a tu cesta de JACEFIT.</p>
-      </div>
-      <div class="cart-footer">
-        <a href="carrito.html" class="btn btn-azul w-100 mb-2">Ver Carrito y Pagar</a>
-        <button class="btn btn-outline-secondary w-100" onclick="closeCartMenu()">Seguir comprando</button>
-      </div>
-    </div>
-
-    <div id="sidebarOverlay" class="sidebar-overlay" onclick="closeCartMenu()"></div>
-
-    <footer id="footer"></footer>
-
-
-  </body>
-</html> -->

@@ -1,3 +1,36 @@
+function toggleFavoritoProducto(productoId) {
+  const btn = document.querySelector('.btn-favorito');
+  const heart = btn.querySelector('i');
+  const text = btn.querySelector('span');
+
+  fetch('php/toggle-favorito.php', {
+    method: 'POST',
+    credentials: 'include',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ producto_id: productoId }),
+  })
+    .then(res => res.json())
+    .then(data => {
+      if (data.success) {
+        if (data.favorito) {
+          heart.className = 'fas fa-heart';
+          heart.style.color = '#e74c3c';
+          text.textContent = 'Quitar de favoritos';
+          btn.classList.add('favorito-activo');
+        } else {
+          heart.className = 'far fa-heart';
+          heart.style.color = '';
+          text.textContent = 'Añadir a favoritos';
+          btn.classList.remove('favorito-activo');
+        }
+      } else if (data.error === 'no_sesion') {
+        const modal = new bootstrap.Modal(document.getElementById('modal-no-sesion'));
+        modal.show();
+      }
+    })
+    .catch(err => console.error('Error:', err));
+}
+
 // SELECTORES
 // selecciona los elementos del selector de cantidad
 const decreaseBtn = document.getElementById('decrease');

@@ -1,4 +1,5 @@
 <?php
+session_start();
 include("php/conexion.php");
 
 // se recoge el ID del producto de la URL
@@ -19,6 +20,15 @@ $producto = $stmt->fetch();
 if (!$producto) {
   header("location: tienda.php");
   exit();
+}
+
+// estado favorito
+$logueado = isset($_SESSION["id"]);
+$es_favorito = false;
+if ($logueado) {
+  $stmt = $conexion->prepare("SELECT id FROM favoritos WHERE usuario_id = ? AND producto_id = ?");
+  $stmt->execute([$_SESSION["id"], $id]);
+  $es_favorito = (bool)$stmt->fetch();
 }
 ?>
 <!doctype html>
@@ -65,6 +75,12 @@ if (!$producto) {
           <span class="producto-marca"><?= htmlspecialchars($producto['marca']) ?></span>
           <h1 class="producto-titulo"><?= htmlspecialchars($producto['nombre']) ?></h1>
           <p class="producto-precio"><?= number_format($producto['precio'], 2, ',', '.') ?>€</p>
+
+          <button class="btn-favorito <?= $es_favorito ? 'favorito-activo' : '' ?>"
+            onclick="toggleFavoritoProducto(<?= $producto['id'] ?>)">
+            <i class="<?= $es_favorito ? 'fas' : 'far' ?> fa-heart" style="<?= $es_favorito ? 'color: #e74c3c;' : '' ?>"></i>
+            <span><?= $es_favorito ? 'Quitar de favoritos' : 'Añadir a favoritos' ?></span>
+          </button>
 
           <div class="producto-acciones">
             <div class="quantity-selector">
@@ -129,7 +145,7 @@ if (!$producto) {
   </main>
 
   <!-- SECCIÓN DE VALORACIONES -->
-  <section class="valoraciones-section">
+  <section class="valoraciones-section mb-5">
     <div class="container">
       <h2 class="valoraciones-titulo">Valoraciones de producto</h2>
 
@@ -224,6 +240,28 @@ if (!$producto) {
       </div>
     </div>
   </section>
+
+  <div class="modal fade" id="modal-no-sesion" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header border-0">
+          <h5 class="modal-title fw-bold">
+            <i class="fas fa-exclamation-circle text-warning me-2"></i>Iniciar sesión
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body text-center py-3">
+          <p class="mb-0 fs-6">
+            Necesitas iniciar sesión o registrarte para añadir productos a favoritos.
+          </p>
+        </div>
+        <div class="modal-footer border-0 justify-content-center gap-3 pb-4">
+          <a href="login.html" class="btn btn-azul px-4">Iniciar Sesión</a>
+          <a href="signup.html" class="btn btn-outline-secondary px-4">Registrarse</a>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <footer id="footer"></footer>
 </body>
