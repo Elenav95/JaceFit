@@ -97,6 +97,10 @@ function mostrarSeccion(seccionId) {
   if (seccionId === 'pedidos') {
     cargarPedidos();
   }
+
+  if (seccionId === 'suscripcion') {
+    cargarSuscripcion();
+  }
 }
 
 function marcarOpcionActiva(opcion) {
@@ -311,4 +315,61 @@ function renderizarPedidos(pedidos) {
 
   html += '</div>';
   listaPedidos.innerHTML = html;
+}
+
+function cargarSuscripcion() {
+  const infoSuscripcion = document.getElementById('info-suscripcion');
+  if (!infoSuscripcion) return;
+
+  fetch('/php/obtener-suscripcion.php', {
+    credentials: 'include',
+  })
+    .then((res) => res.json())
+    .then((data) => {
+      if (data.success && data.plan) {
+        // Convertimos las características en lista
+        const caracteristicas = data.plan.caracteristicas
+          .split('|')
+          .map((c) => `<li>${c.trim()}</li>`)
+          .join('');
+
+        infoSuscripcion.innerHTML = `
+                <div class="text-center mb-4">
+                    <span class="badge bg-success fs-6 px-4 py-2">Plan ${data.plan.nombre} activo</span>
+                </div>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <p class="text-muted mb-1">Plan actual</p>
+                        <h4>${data.plan.nombre}</h4>
+                    </div>
+                    <div class="col-md-6">
+                        <p class="text-muted mb-1">Precio</p>
+                        <h4>${parseFloat(data.plan.precio).toFixed(2)}€</h4>
+                    </div>
+                </div>
+                <hr>
+                <h5 class="mb-3">Incluye:</h5>
+                <ul class="list-unstyled">
+                    ${caracteristicas}
+                </ul>
+                <div class="mt-4">
+                    <a href="suscripcion.html" class="btn btn-outline-primary">
+                        Cambiar plan
+                    </a>
+                </div>
+            `;
+      } else {
+        infoSuscripcion.innerHTML = `
+                <div class="text-center text-muted py-5">
+                    <i class="fas fa-crown fa-3x mb-3"></i>
+                    <p>No tienes ningún plan activo</p>
+                    <a href="suscripcion.html" class="btn btn-primary">Ver planes</a>
+                </div>
+            `;
+      }
+    })
+    .catch((err) => {
+      console.error('Error:', err);
+      infoSuscripcion.innerHTML = '<div class="text-center text-danger py-5">Error al cargar la suscripción</div>';
+    });
 }

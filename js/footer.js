@@ -1,8 +1,6 @@
 loadFooter();
+//  carga el footerdinámicamente desde el archivo HTML
 
-/**
- * carga el footerdinámicamente desde el archivo HTML
- */
 function loadFooter() {
   fetch('componentes/footer.html')
     .then((response) => {

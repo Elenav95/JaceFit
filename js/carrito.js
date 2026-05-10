@@ -5,8 +5,8 @@ const cartContent = document.getElementById('cart-content');
 const emptyMsg = document.getElementById('empty-cart');
 const btnFinalizar = document.getElementById('btn-finalizar');
 
-//  metodo para cargar los productos del carrito desde localStorage y mostrarlos
-// lee el array guardado y crea una fila por cada producto
+// carga los productos del carrito desde localStorage y los muestra en la tabla
+//  lee el array guardado y crea una fila por cada producto
 
 function loadCartFromStorage() {
   const storedCart = localStorage.getItem('carrito');
@@ -46,43 +46,50 @@ function loadCartFromStorage() {
   });
 }
 
-// metodo para recalcilar y actualizar los totales del carrito
-// si no hay productos muestra el mensaje de carrito vacío
+// función que recalcula y actualiza los totales del carrito
+// si no hay productos muestra el mensaje de carrito vacío y resetea valores
 
 function updateTotals() {
   let total = 0;
   const items = document.querySelectorAll('.cart-item');
 
-  // si no hay productos se muestra mensaje de carrito vacío
+  // si no hay productos mostramos mensaje y reseteamos valores
   if (items.length === 0) {
     cartContent.style.display = 'none';
     emptyMsg.style.display = 'block';
+    subtotalElement.textContent = '0.00';
+    totalElement.textContent = '0.00';
     return;
   }
 
-  // se suma el precio x cantidad de cada producto
+  // para que contenido sea visible
+  cartContent.style.display = '';
+  emptyMsg.style.display = 'none';
+
+  //se suma precio x cantidad de cada producto
   items.forEach((item) => {
     const price = parseFloat(item.getAttribute('data-price'));
     const qty = parseInt(item.querySelector('.qty-value').textContent);
     const itemTotal = price * qty;
 
-    // actualiza el total de esa fila
+    // se actualiza el total de la fila
     item.querySelector('.item-total').textContent = itemTotal.toFixed(2);
     total += itemTotal;
   });
 
-  // actualoza subtotal y total final
+  // se actualiza subtotal y total final
   subtotalElement.textContent = total.toFixed(2);
   totalElement.textContent = total.toFixed(2);
 }
 
 // guarda el estado actual del carrito en localStorage
-// Lee las filas del documento y construye el array actualizado
+// si el carrito está vacío elimina la clave para evitar productos fantasma
 
 function guardarCarritoEnStorage() {
   const items = [];
+  const rows = document.querySelectorAll('.cart-item');
 
-  document.querySelectorAll('.cart-item').forEach((row) => {
+  rows.forEach((row) => {
     items.push({
       nombre: row.dataset.nombre,
       precio: parseFloat(row.getAttribute('data-price')),
@@ -91,10 +98,16 @@ function guardarCarritoEnStorage() {
     });
   });
 
-  localStorage.setItem('carrito', JSON.stringify(items));
+  // si hay items se guardan, si no se borra la clave
+  if (items.length > 0) {
+    localStorage.setItem('carrito', JSON.stringify(items));
+  } else {
+    localStorage.removeItem('carrito'); // limpieza total de fantasmas
+  }
 }
 
-// gestiona los clicks en el carrito:
+//  gestiona los clicks en el carrito:
+
 cartBody.addEventListener('click', (evento) => {
   const row = evento.target.closest('.cart-item');
   if (!row) return;
@@ -113,14 +126,30 @@ cartBody.addEventListener('click', (evento) => {
       qtySpan.textContent = currentQty;
     }
   } else if (evento.target.classList.contains('remove-item')) {
-    // eliminamos la fila del producto
+    // elimina la fila del producto
     row.remove();
+    // guarda y recalcula inmediatamente tras eliminar
+    guardarCarritoEnStorage();
+    actualizarBadgeCarrito();
+    updateTotals();
+    return;
   }
 
-  // se guarda y recalcula tras cualquier cambio
+  // guardar y recalcular
   guardarCarritoEnStorage();
   actualizarBadgeCarrito();
   updateTotals();
+});
+
+//  vacía el carrito completo al pulsar el botón vaciar
+
+document.getElementById('btn-vaciar')?.addEventListener('click', () => {
+  if (confirm('¿Seguro que quieres vaciar el carrito?')) {
+    localStorage.removeItem('carrito');
+    cartBody.innerHTML = '';
+    actualizarBadgeCarrito();
+    updateTotals();
+  }
 });
 
 //  al pulsar "Finalizar compra" redirige a la página de datos de pago
@@ -132,6 +161,6 @@ btnFinalizar.addEventListener('click', () => {
   window.location.href = 'datos-pago.html';
 });
 
-// se inicializa el carrito al cargar la página
+// inicializa el carrito al cargar la página
 loadCartFromStorage();
 updateTotals();
