@@ -20,7 +20,7 @@ const checkReembolso = document.getElementById('check-reembolso');
 function cargarResumen() {
   const cart = JSON.parse(localStorage.getItem('carrito')) || [];
 
-  // si el carrito está vacío se muestra mensjae y se desactiva el boton
+  // si el carrito está vacío se muestra mensaje y se desactiva el botón
   if (cart.length === 0) {
     resumenItems.innerHTML = `
       <div class="text-center py-4">
@@ -38,7 +38,7 @@ function cargarResumen() {
   let html = '';
   let subtotal = 0;
 
-  // se contruye el html para cada producto
+  // se construye el html para cada producto
   cart.forEach((item) => {
     const precio = parseFloat(item.precio) || 0;
     const cantidad = parseInt(item.cantidad) || 1;
@@ -64,7 +64,7 @@ function cargarResumen() {
   btnPagar.disabled = false;
 }
 
-// función que  muestra u oculta los campos según el método de pago seleccionado
+// función que muestra u oculta los campos según el método de pago seleccionado
 // tarjeta: muestra los campos de tarjeta
 // reembolso: muestra el mensaje de reembolso
 
@@ -82,9 +82,27 @@ function togglePaymentMethod() {
   }
 }
 
+// guarda el pedido en la base de datos antes de confirmar el pago
+// recoge el total del carrito y la dirección del formulario
+// si el usuario no está logueado no guarda el pedido pero completa el flujo igualmente
+
+function guardarPedido(total, direccion) {
+  return fetch('/php/guardar-pedido.php', {
+    method: 'POST',
+    credentials: 'include',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ total, direccion }),
+  })
+    .then((res) => res.json())
+    .catch((err) => {
+      console.error('Error al guardar el pedido:', err);
+      return { success: false };
+    });
+}
+
 // valida que todos los campos requeridos estén rellenos
 // marca en rojo los que estén vacíos
-// si todo es válido simula el proceso de pago
+// si todo es válido guarda el pedido en BD y simula el proceso de pago
 
 function procesarPago() {
   const form = document.getElementById('shipping-form');
@@ -97,11 +115,11 @@ function procesarPago() {
       input.classList.add('is-invalid'); // se añade rojo
       valid = false;
     } else {
-      input.classList.remove('is-invalid'); // qse quita el rojo
+      input.classList.remove('is-invalid'); // se quita el rojo
     }
   });
 
-  // si hay campos vacíos se muestra error y y se para
+  // si hay campos vacíos se muestra error y se para
   if (!valid) {
     pagoError.classList.remove('d-none');
     pagoSuccess.classList.add('d-none');
@@ -114,28 +132,38 @@ function procesarPago() {
   btnPagarText.textContent = 'PROCESANDO PAGO...';
   btnPagarLoader.classList.remove('d-none');
 
-  // simulación del proceso de carga con el temporizador
-  setTimeout(() => {
-    btnPagarLoader.classList.add('d-none');
-    btnPagarText.textContent = '¡PAGO COMPLETADO!';
-    btnPagar.classList.replace('btn-azul', 'btn-success');
-    pagoSuccess.classList.remove('d-none');
+  // recogemos el total eliminando el símbolo € para convertirlo a número
+  const total = parseFloat(resumenTotal.textContent.replace('€', '').replace(',', '.')) || 0;
 
-    // se vacia el carrito de localStorage
-    localStorage.removeItem('carrito');
+  // recogemos la dirección del formulario
+  const direccion =
+    form.querySelector('input[name="direccion"]')?.value || form.querySelector('input[type="text"]')?.value || '';
 
-    // Y se redirige al incio tras 4 segundos
+  // guardamos el pedido en la BD antes de simular el pago
+  guardarPedido(total, direccion).then(() => {
+    // simulación del proceso de carga con el temporizador
     setTimeout(() => {
-      window.location.href = 'index.html';
-    }, 4000);
-  }, 2000);
+      btnPagarLoader.classList.add('d-none');
+      btnPagarText.textContent = '¡PAGO COMPLETADO!';
+      btnPagar.classList.replace('btn-azul', 'btn-success');
+      pagoSuccess.classList.remove('d-none');
+
+      // se vacía el carrito de localStorage
+      localStorage.removeItem('carrito');
+
+      // y se redirige al inicio tras 4 segundos
+      setTimeout(() => {
+        window.location.href = 'index.html';
+      }, 4000);
+    }, 2000);
+  });
 }
 
 // eventos para cambiar método de pago
 radioTarjeta.addEventListener('change', togglePaymentMethod);
 radioReembolso.addEventListener('change', togglePaymentMethod);
 
-// boton pagar
+// botón pagar
 btnPagar.addEventListener('click', procesarPago);
 
 // métodos que se inicializan al cargar la página
