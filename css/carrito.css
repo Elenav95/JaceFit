@@ -54,6 +54,7 @@ body {
   cursor: pointer;
   font-weight: bold;
   padding: 0 5px;
+  /* creamos esta variable dentro de :root para no tener que poner el codigo del color azul */
   color: var(--azul-jacefit);
 }
 .remove-item {

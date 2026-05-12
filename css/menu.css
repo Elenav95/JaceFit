@@ -158,12 +158,15 @@
     order: 2;
     flex: 1 1 auto;
     text-align: center;
+    padding: 0 10px;
   }
 
   /* Iconos a la derecha */
   .order-3 {
     order: 3;
-    flex: 0 0 auto;
+    flex: 1 1 auto;      /* Cambiamos esto para que la caja crezca */
+    display: flex;       /* Aseguramos que sea flex */
+    justify-content: flex-end; /* Empujamos los iconos al final (derecha) */
   }
 
   /* Menú colapsable debajo */
