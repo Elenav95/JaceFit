@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: localhost:3306
--- Tiempo de generación: 12-05-2026 a las 10:57:28
+-- Tiempo de generación: 12-05-2026 a las 16:31:54
 -- Versión del servidor: 10.11.16-MariaDB-cll-lve
 -- Versión de PHP: 8.1.34
 
@@ -41,7 +41,10 @@ CREATE TABLE `favoritos` (
 INSERT INTO `favoritos` (`id`, `usuario_id`, `producto_id`, `fecha`) VALUES
 (2, 13, 3, '2026-05-10 19:15:54'),
 (3, 13, 4, '2026-05-10 19:15:55'),
-(5, 17, 2, '2026-05-11 18:12:24');
+(8, 14, 1, '2026-05-12 12:57:29'),
+(9, 14, 15, '2026-05-12 12:59:14'),
+(10, 14, 13, '2026-05-12 12:59:15'),
+(12, 22, 15, '2026-05-12 14:45:20');
 
 -- --------------------------------------------------------
 
@@ -66,7 +69,8 @@ INSERT INTO `pedidos` (`id`, `usuario_id`, `total`, `direccion`, `estado`, `fech
 (1, 14, 134.96, 'General Emilio Villaescusa, 8-6aj, Port 3 Baj A, 8-6aj', 'pendiente', '2026-05-11 17:15:20'),
 (2, 14, 79.98, 'General Emilio Villaescusa 13 Portal 5 1B', 'pendiente', '2026-05-11 17:16:13'),
 (3, 14, 14.99, 'General Emilio Villaescusa, 8-6aj, Port 3 Baj A, 8-6aj', 'pendiente', '2026-05-11 17:30:49'),
-(4, 17, 138.99, 'calle 31 wsanta', 'pendiente', '2026-05-11 18:46:02');
+(6, 22, 153.95, 'General Emilio Villaescusa, 8-6aj, Port 3 Baj A, 8-6aj', 'pendiente', '2026-05-12 14:45:40'),
+(7, 22, 39.99, 'General Emilio Villaescusa, 8-6aj, Port 3 Baj A, 8-6aj', 'pendiente', '2026-05-12 14:49:54');
 
 -- --------------------------------------------------------
 
@@ -163,13 +167,9 @@ CREATE TABLE `usuarios` (
 INSERT INTO `usuarios` (`id`, `nombre`, `apellidos`, `email`, `telefono`, `password`, `direccion`, `rol`, `plan_id`, `fecha_reg`, `codigo_postal`, `ciudad`, `provincia`) VALUES
 (1, 'Elena', 'Voloshyn', 'helen.vv95@gmail.com', '627026419', '$2y$10$GEc.DPPn23UnCDWYgAVY1.cRR0mYJARB1U7vLuBJ/JQG5/f3JLLJK', NULL, 'cliente', 0, '2026-04-23 09:28:48', NULL, NULL, NULL),
 (7, 'Javier', 'Martinez Martinez', 'javiercoc23@gmail.com', '673760125', '$2y$10$/lxKbwOgA0el.IOkj99Ovuh6pCWp4UBJknliasQaH2x5ZI.hvwmo2', NULL, 'cliente', 0, '2026-04-28 16:46:30', NULL, NULL, NULL),
-(13, 'user1', 'user1', 'user1@gmail.com', '123456789', '$2y$10$T9z/4YyAXiOmSiBsGuD/X.Lcd.prw2N24gnS20TGasqv0Tx.tjxsO', NULL, 'cliente', 3, '2026-05-10 11:00:58', NULL, NULL, NULL),
+(13, 'user1', 'user1', 'user1@gmail.com', '123456789', '$2y$10$T9z/4YyAXiOmSiBsGuD/X.Lcd.prw2N24gnS20TGasqv0Tx.tjxsO', 'General Emilio Villaescusa, 8-6aj, Port 3 Baj A, 8-6aj', 'cliente', 3, '2026-05-10 11:00:58', '16400', 'Tarancón', 'Cuenca'),
 (14, 'user2', 'user2', 'user2@gmail.com', '123456789', '$2y$10$TDgbWJyaMTM2Axor5YUMEeUTdz.ihEZ2cdAFvvMI9dMT1HdGPZWBC', NULL, 'cliente', 1, '2026-05-10 11:05:24', NULL, NULL, NULL),
-(15, 'Admin', 'JaceFit', 'admin@jacefit.com', NULL, '$2y$10$FFF3HZ4qblF0Qg9n7vSnRuxApEq4kAIsGcVgZAq/M0zRhc63.WzDq', NULL, 'admin', 0, '2026-05-11 15:16:13', NULL, NULL, NULL),
-(16, 'cristian', 'sch', 'user6@gmail.com', '643454784', '$2y$10$KhR1PQ2jTCg/Pnf2YgHHLuGp4X0J0.N/8BB9/n2.omM/9EzCoMK9i', NULL, 'cliente', 0, '2026-05-11 18:03:24', NULL, NULL, NULL),
-(17, 'Pepe', 'Pepito', 'pepe@gmail.com', '643454784', '$2y$10$VHrQEPRjg.S6M1ZKvaJ2oOPDY5HBIIyA3Z7nZHLYEXXLDaLQG7b0S', NULL, 'cliente', 1, '2026-05-11 18:11:41', NULL, NULL, NULL),
-(18, '6', '6', '6@gmail.com', '123456789', '$2y$10$Cultxv67YQu9gViZtKPd3erMMxrfz7Gs8z6kDoQV2RezwpzlbEGf.', NULL, 'cliente', 0, '2026-05-11 23:16:36', NULL, NULL, NULL),
-(19, 'javier', 'martinez', 'quillocarlo@gmail.com', '673760125', '$2y$10$I2ML5ieGiX.h0MBN5km6Out0836f9FH34k7DAY1zBHT2/CK85zvZ2', '', 'cliente', 2, '2026-05-12 09:28:23', '', '', '');
+(22, '10', '10', '10@gmail.com', '123456789', '$2y$10$H78HrunSO2jj3c0jMpX8QefqzrRiLF7WWg4.PTg97co66zeHKFSvy', 'General Emilio Villaescusa, 8-6aj, Port 3 Baj A, 8-6aj', 'cliente', 0, '2026-05-12 14:44:49', '16400', 'Tarancón', 'Cuenca');
 
 --
 -- Índices para tablas volcadas
@@ -217,13 +217,13 @@ ALTER TABLE `usuarios`
 -- AUTO_INCREMENT de la tabla `favoritos`
 --
 ALTER TABLE `favoritos`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
 
 --
 -- AUTO_INCREMENT de la tabla `pedidos`
 --
 ALTER TABLE `pedidos`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- AUTO_INCREMENT de la tabla `planes`
@@ -241,7 +241,7 @@ ALTER TABLE `productos`
 -- AUTO_INCREMENT de la tabla `usuarios`
 --
 ALTER TABLE `usuarios`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=20;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=23;
 
 --
 -- Restricciones para tablas volcadas
