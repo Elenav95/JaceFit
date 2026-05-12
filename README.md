@@ -48,18 +48,26 @@ JaceFit es una plataforma web integral para un gimnasio moderno que digitaliza t
 
 ## Estructura del proyecto
 
+```
 JaceFit/
-├── docs/ ← documentación del proyecto
-│ ├── JaceFit_Manual_Instalacion.pdf
-│ ├── JaceFit_Manual_Usuario.pdf
-│ └── jacefit.sql ← script para crear la base de datos
-├── admin/ ← panel de administración
-├── componentes/ ← menú y footer reutilizables
-├── css/ ← estilos personalizados
-├── js/ ← scripts JavaScript
-├── php/ ← backend PHP
-├── imagenes/ ← recursos visuales
-└── ...páginas HTML y PHP
+├── docs/
+│   ├── JaceFit_Manual_Instalacion.pdf
+│   ├── JaceFit_Manual_Usuario.pdf
+│   └── jacefit.sql
+├── admin/
+├── componentes/
+├── css/
+├── js/
+├── php/
+├── imagenes/
+└── index.html
+```
+
+**docs/** — documentación del proyecto: manuales PDF y script SQL de la base de datos  
+**admin/** — panel de administración  
+**componentes/** — menú y footer reutilizables  
+**php/** — backend PHP con toda la lógica del servidor  
+**js/** — scripts JavaScript del frontend
 
 ---
 
