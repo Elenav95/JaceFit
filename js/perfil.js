@@ -11,7 +11,7 @@ function inicializarPerfil() {
 
 function verificarSesion() {
   fetch('/php/check_sesion.php', {
-    credentials: 'include',
+    credentials: 'include', // Permitimos enviar cookies de sesión
   })
     .then((response) => response.json())
     .then((data) => {
@@ -28,6 +28,7 @@ function verificarSesion() {
     });
 }
 
+//cambiamos el texto de saludo con el nombre real del usuario
 function actualizarBienvenida(nombre) {
   const bienvenida = document.getElementById('bienvenida');
   if (bienvenida) {
@@ -52,6 +53,7 @@ function cargarDatosUsuario() {
     });
 }
 
+//aqui rellenamos los input con los datos recibidos
 function completarFormulario(usuario) {
   const campos = {
     nombre: document.getElementById('nombre'),
@@ -64,6 +66,7 @@ function completarFormulario(usuario) {
     provincia: document.getElementById('provincia'),
   };
 
+  //recoreemos el objeto de campos y asignamos los valores que toquen
   for (const [key, elemento] of Object.entries(campos)) {
     if (elemento && usuario[key] !== undefined) {
       elemento.value = usuario[key] || '';
@@ -76,7 +79,7 @@ function configurarNavegacion() {
 
   opciones.forEach((opcion) => {
     opcion.addEventListener('click', function () {
-      const seccion = this.dataset.section;
+      const seccion = this.dataset.section; // Leemos el atributo data-section del HTML
       mostrarSeccion(seccion);
       marcarOpcionActiva(this);
     });

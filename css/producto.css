@@ -1,6 +1,6 @@
-/* ============================================
-   JACEFIT - Estilos página de producto
-   ============================================ */
+
+/* Estilos página de producto */
+
 
 /* --- Contenedor principal --- */
 .producto-main {
@@ -247,9 +247,8 @@
   border-bottom: 1px solid #eee;
 }
 
-/* ============================================
-   ACORDEONES DESPLEGABLES
-   ============================================ */
+  /*  ACORDEONES DESPLEGABLES */
+
 
 .accordion-container {
   display: flex;
@@ -331,9 +330,7 @@
   margin-bottom: 0;
 }
 
-/* ============================================
-   RESPONSIVE - Tablet y móvil
-   ============================================ */
+/*  RESPONSIVE - Tablet y móvil*/
 @media (max-width: 992px) {
   .producto-container {
     flex-direction: column;
@@ -364,9 +361,7 @@
   }
 }
 
-/* ============================================
-   RESPONSIVE - Móvil pequeño
-   ============================================ */
+/*  RESPONSIVE - Móvil pequeño */
 @media (max-width: 576px) {
   .producto-main {
     padding: 1.5rem 0;
@@ -385,9 +380,7 @@
   }
 }
 
-/* ============================================
-   SECCIÓN DE VALORACIONES
-   ============================================ */
+/* SECCIÓN DE VALORACIONES*/
 
 .valoraciones-section {
   background-color: #f8f9fa;
