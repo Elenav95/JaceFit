@@ -128,15 +128,43 @@ function procesarPago() {
   const inputs = form.querySelectorAll('input[required]');
   let valid = true;
 
-  // comprobaciones de los campos
+  // verifica los campos de dirección obligatorios
   inputs.forEach((input) => {
     if (!input.value.trim()) {
-      input.classList.add('is-invalid'); // se añade rojo
+      input.classList.add('is-invalid');
       valid = false;
     } else {
-      input.classList.remove('is-invalid'); // se quita el rojo
+      input.classList.remove('is-invalid');
     }
   });
+
+  // verifica los campos de tarjeta si está seleccionado ese método de pago
+  if (radioTarjeta.checked) {
+    const cardNumber = document.getElementById('card-number');
+    const cardMonth = document.getElementById('card-month');
+    const cardYear = document.getElementById('card-year');
+    const cardCvv = document.getElementById('card-cvv');
+
+    if (!cardNumber.value.trim()) {
+      cardNumber.classList.add('is-invalid');
+      valid = false;
+    } else cardNumber.classList.remove('is-invalid');
+
+    if (!cardMonth.value.trim()) {
+      cardMonth.classList.add('is-invalid');
+      valid = false;
+    } else cardMonth.classList.remove('is-invalid');
+
+    if (!cardYear.value.trim()) {
+      cardYear.classList.add('is-invalid');
+      valid = false;
+    } else cardYear.classList.remove('is-invalid');
+
+    if (!cardCvv.value.trim()) {
+      cardCvv.classList.add('is-invalid');
+      valid = false;
+    } else cardCvv.classList.remove('is-invalid');
+  }
 
   // si hay campos vacíos se muestra error y se para
   if (!valid) {
@@ -151,26 +179,24 @@ function procesarPago() {
   btnPagarText.textContent = 'PROCESANDO PAGO...';
   btnPagarLoader.classList.remove('d-none');
 
-  // recogemos el total eliminando el símbolo € para convertirlo a número
+  // recoge el total eliminando el símbolo € para convertirlo a número
   const total = parseFloat(resumenTotal.textContent.replace('€', '').replace(',', '.')) || 0;
 
-  // recogemos la dirección del formulario
-  const direccion =
-    form.querySelector('input[name="direccion"]')?.value || form.querySelector('input[type="text"]')?.value || '';
+  // recoge la dirección del formulario
+  const direccion = document.getElementById('direccion')?.value || '';
 
-  // guardamos el pedido en la BD antes de simular el pago
+  // guarda el pedido en la bd antes de simular el pago
   guardarPedido(total, direccion).then(() => {
-    // simulación del proceso de carga con el temporizador
     setTimeout(() => {
       btnPagarLoader.classList.add('d-none');
       btnPagarText.textContent = '¡PAGO COMPLETADO!';
       btnPagar.classList.replace('btn-azul', 'btn-success');
       pagoSuccess.classList.remove('d-none');
 
-      // se vacía el carrito de localStorage
+      // vacía el carrito de localStorage
       localStorage.removeItem('carrito');
 
-      // y se redirige al inicio tras 4 segundos
+      // redirige al inicio tras 4 segundos
       setTimeout(() => {
         window.location.href = 'index.html';
       }, 4000);
