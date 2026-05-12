@@ -2,6 +2,7 @@
   <div class="container-fluid px-3 px-lg-5">
     <!-- Botón hamburguesa (móvil) -->
     <button
+      id="menuToggle"
       class="navbar-toggler custom-toggler order-1"
       type="button"
       data-bs-toggle="collapse"
@@ -10,7 +11,7 @@
       aria-expanded="false"
       aria-label="Toggle navigation"
     >
-      <img id="menuIcon" src="iconos/menu-hamb.svg" alt="Menu" />
+      <img id="menuIcon" src="iconos/menu-hamb.svg" alt="Abrir menú" />
     </button>
 
     <!-- Logo central -->
@@ -59,5 +60,8 @@
         </li>
       </ul>
     </div>
+
+    <!-- Backdrop para móvil -->
+    <div class="navbar-backdrop"></div>
   </div>
 </nav>

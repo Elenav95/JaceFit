@@ -1,3 +1,7 @@
+// valida el formulario de registro en tiempo real campo a campo
+// y comprueba todos los requisitos antes de enviar al servidor
+
+// referencias a los campos del formulario
 const nombreInput = document.getElementById('nombre');
 const apellidoInput = document.getElementById('apellido');
 const emailInput = document.getElementById('email');
@@ -7,52 +11,61 @@ const confirmPasswordInput = document.getElementById('confirmPassword');
 const terminosCheckbox = document.getElementById('terminos');
 const form = document.querySelector('form');
 
+// referencias a los indicadores de requisitos de la contraseña
 const reqLength = document.getElementById('req-length');
 const reqUppercase = document.getElementById('req-uppercase');
 const reqLowercase = document.getElementById('req-lowercase');
 const reqSpecial = document.getElementById('req-special');
 
+// verifica que el nombre no está vacío
 function validarNombre() {
-  const nombre = nombreInput.value.trim();
-  return nombre !== '';
+  return nombreInput.value.trim() !== '';
 }
 
+// verifica que el apellido no está vacío
 function validarApellido() {
-  const apellido = apellidoInput.value.trim();
-  return apellido !== '';
+  return apellidoInput.value.trim() !== '';
 }
 
+// verifica que el email tiene formato válido
 function validarEmail() {
   const email = emailInput.value.trim();
   return email.includes('@') && email.includes('.');
 }
 
+// verifica que el teléfono tiene exactamente 9 dígitos sin espacios
 function validarTelefono() {
   const telefono = telefonoInput.value.trim().replace(/\s/g, '');
   return telefono !== '' && /^\d{9}$/.test(telefono);
 }
 
+// verifica que la contraseña cumple todos los requisitos de seguridad
 function validarPassword() {
   const password = passwordInput.value;
   return password.length >= 8 && /[A-Z]/.test(password) && /[a-z]/.test(password) && /[^a-zA-Z0-9]/.test(password);
 }
 
+// verifica que la confirmación coincide con la contraseña
 function validarConfirmPassword() {
   return confirmPasswordInput.value === passwordInput.value && confirmPasswordInput.value !== '';
 }
 
+// verifica que el checkbox de términos está marcado
 function validarTerminos() {
   return terminosCheckbox.checked;
 }
 
+// muestra el mensaje de error de un campo
 function mostrarError(errorId) {
   document.getElementById(errorId).style.display = 'block';
 }
 
+// oculta el mensaje de error de un campo
 function ocultarError(errorId) {
   document.getElementById(errorId).style.display = 'none';
 }
 
+// se valida el nombre al salir del campo
 nombreInput.addEventListener('blur', function () {
   if (!validarNombre()) {
     mostrarError('nombre-error');
@@ -61,6 +74,7 @@ nombreInput.addEventListener('blur', function () {
   }
 });
 
+// se valida el apellido al salir del campo
 apellidoInput.addEventListener('blur', function () {
   if (!validarApellido()) {
     mostrarError('apellido-error');
@@ -69,6 +83,7 @@ apellidoInput.addEventListener('blur', function () {
   }
 });
 
+// se valida el email al salir del campo
 emailInput.addEventListener('blur', function () {
   if (!validarEmail()) {
     mostrarError('email-error');
@@ -77,6 +92,7 @@ emailInput.addEventListener('blur', function () {
   }
 });
 
+// se valida el teléfono al salir del campo
 telefonoInput.addEventListener('blur', function () {
   if (!validarTelefono()) {
     mostrarError('telefono-error');
@@ -85,6 +101,7 @@ telefonoInput.addEventListener('blur', function () {
   }
 });
 
+// actualiza el indicador visual de cada requisito de la contraseña
 function updateRequirement(element, met) {
   const icon = element.querySelector('i');
   if (met) {
@@ -100,6 +117,7 @@ function updateRequirement(element, met) {
   }
 }
 
+// se actualizan los indicadores de requisitos mientras se escribe la contraseña
 passwordInput.addEventListener('input', function () {
   const password = passwordInput.value;
   updateRequirement(reqLength, password.length >= 8);
@@ -108,6 +126,7 @@ passwordInput.addEventListener('input', function () {
   updateRequirement(reqSpecial, /[^a-zA-Z0-9]/.test(password));
 });
 
+// muestra error si las contraseñas no coinciden mientras se escribe
 confirmPasswordInput.addEventListener('input', function () {
   if (!validarConfirmPassword()) {
     mostrarError('confirmPassword-error');
@@ -116,6 +135,7 @@ confirmPasswordInput.addEventListener('input', function () {
   }
 });
 
+// alterna la visibilidad de la contraseña al pulsar el icono del ojo
 document.querySelectorAll('.toggle-password').forEach(function (button) {
   button.addEventListener('click', function () {
     const input = this.parentElement.querySelector('input');
@@ -132,6 +152,8 @@ document.querySelectorAll('.toggle-password').forEach(function (button) {
   });
 });
 
+// verifica todos los campos al enviar el formulario
+// si hay errores los muestra y cancela el envío
 form.addEventListener('submit', function (event) {
   let errores = [];
 
@@ -152,6 +174,7 @@ form.addEventListener('submit', function (event) {
   }
 });
 
+// se oculta el error de términos cuando el usuario marca el checkbox
 terminosCheckbox.addEventListener('change', function () {
   ocultarError('terminos-error');
 });
