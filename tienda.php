@@ -109,7 +109,7 @@ $productos = $stmt->fetchAll();
   <div id="cartSidebar" class="cart-sidebar">
     <div class="cart-header">
       <h4>Tu Carrito</h4>
-      <button class="close-cart" onclick="closeCartMenu()">&times;</button>
+      <button class="close-cart" onclick="cerrarCartMenu()">&times;</button>
     </div>
     <div class="cart-body">
       <i class="fas fa-check-circle"></i>
@@ -118,11 +118,11 @@ $productos = $stmt->fetchAll();
     </div>
     <div class="cart-footer">
       <a href="carrito.html" class="btn btn-azul w-100 mb-2">Ver Carrito y Pagar</a>
-      <button class="btn btn-outline-secondary w-100" onclick="closeCartMenu()">Seguir comprando</button>
+      <button class="btn btn-outline-secondary w-100" onclick="cerrarCartMenu()">Seguir comprando</button>
     </div>
   </div>
 
-  <div id="sidebarOverlay" class="sidebar-overlay" onclick="closeCartMenu()"></div>
+  <div id="sidebarOverlay" class="sidebar-overlay" onclick="cerrarCartMenu()"></div>
 
   <div class="modal fade" id="modal-no-sesion" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">

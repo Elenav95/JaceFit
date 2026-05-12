@@ -13,6 +13,25 @@ const reembolsoMsg = document.getElementById('reembolso-msg');
 const checkTarjeta = document.getElementById('check-tarjeta');
 const checkReembolso = document.getElementById('check-reembolso');
 
+// rellena automáticamente los campos de envío con los datos del perfil del usuario
+fetch('/php/obtener_datos_usuario.php', {
+  credentials: 'include',
+})
+  .then((res) => res.json())
+  .then((data) => {
+    if (data.success && data.usuario) {
+      const u = data.usuario;
+
+      // rellenamos cada campo si tiene valor en el perfil
+      if (u.direccion) document.getElementById('direccion').value = u.direccion;
+      if (u.codigo_postal) document.getElementById('cp').value = u.codigo_postal;
+      if (u.ciudad) document.getElementById('ciudad').value = u.ciudad;
+      if (u.provincia) document.getElementById('provincia').value = u.provincia;
+      if (u.telefono) document.getElementById('telefono').value = u.telefono;
+    }
+  })
+  .catch((err) => console.error('Error al cargar datos del perfil:', err));
+
 //  función para cargar los productos del carrito desde localStorage
 // y los muestra en el resumen de la página de pago
 // si el carrito está vacío muestra un mensaje y desactiva el botón de pagar

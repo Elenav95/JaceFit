@@ -1,6 +1,10 @@
+// gestiona la contratación de planes de suscripción
+// guarda el plan en la bd y lo añade al carrito en localStorage
+
+// selecciona todos los botones de suscripción de la página
 const btns = document.querySelectorAll('.btn-suscripcion');
 
-// se mapea el nombre del plan con su id en la BD
+// mapea el nombre del plan con su id en la bd
 const planesMap = {
   Mensual: 1,
   Trimestral: 2,
@@ -13,7 +17,7 @@ btns.forEach((btn) => {
     const precio = parseFloat(btn.getAttribute('data-precio'));
     const plan_id = planesMap[plan];
 
-    // envío al PHP para guardar en BD
+    // envía el plan seleccionado al servidor para guardarlo en la bd
     fetch('php/guardar-suscripcion.php', {
       method: 'POST',
       credentials: 'include',
@@ -23,13 +27,13 @@ btns.forEach((btn) => {
       .then((res) => res.json())
       .then((data) => {
         if (data.success) {
-          // añadimos la suscripción al carrito en localStorage
+          // obtiene el carrito actual o crea uno vacío
           let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
 
-          // eliminamos cualquier suscripción anterior del carrito
+          // elimina cualquier suscripción anterior para evitar duplicados
           carrito = carrito.filter((item) => !item.nombre.startsWith('Suscripción'));
 
-          // añadimos la nueva suscripción
+          // añade la nueva suscripción al carrito
           carrito.push({
             nombre: `Suscripción ${plan}`,
             precio: precio,
@@ -39,11 +43,12 @@ btns.forEach((btn) => {
 
           localStorage.setItem('carrito', JSON.stringify(carrito));
 
-          // mostramos toast de éxito
+          // muestra toast de confirmación al usuario
           document.getElementById('toast-message').textContent = data.message;
           const toast = new bootstrap.Toast(document.getElementById('liveToast'));
           toast.show();
         } else if (data.error === 'no_sesion') {
+          // muestra modal avisando que hay que iniciar sesión
           const modal = new bootstrap.Modal(document.getElementById('modal-no-sesion'));
           modal.show();
         } else {
