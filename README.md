@@ -39,10 +39,10 @@ JaceFit es una plataforma web integral para un gimnasio moderno que digitaliza t
 
 ## Credenciales de prueba
 
-| Rol           | Email                | Contraseña |
-| ------------- | -------------------- | ---------- |
-| Cliente       | helen.vv95@gmail.com | xxxxxxxx   |
-| Administrador | admin@jacefit.com    | Admin1234! |
+| Rol           | Email             | Contraseña |
+| ------------- | ----------------- | ---------- |
+| Cliente       | user1@gmail.com   | 123456aB.  |
+| Administrador | admin@jacefit.com | Admin1234! |
 
 ---
 
@@ -97,7 +97,7 @@ cd JaceFit
 ```php
 $servidor   = "localhost";
 $usuario    = "root";
-$password   = "";
+$password   = "ver contraseña en el manual de instalación";
 $base_datos = "jacefit";
 ```
 
