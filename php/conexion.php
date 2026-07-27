@@ -1,8 +1,8 @@
 <?php
 $servidor   = "localhost";
-$usuario    = "uqepgqcz_jacefit";
-$password   = "pryNSHBDyvDEcm5bazUC";
-$base_datos = "uqepgqcz_jacefit";
+$usuario    = "zdtnzctb_jacefit";
+$password   = "hAUCvrEr5zaqJBXAeARD";
+$base_datos = "zdtnzctb_jacefit";
 $charset    = "utf8mb4"; // Codificación: soporta tildes, eñes y emojis
 
 
@@ -33,4 +33,3 @@ try {
     // Si la conexión falla (contraseña incorrecta, BD no existe, servidor caído...)
     die("Error crítico de conexión: " . $e->getMessage());
 }
-?>
